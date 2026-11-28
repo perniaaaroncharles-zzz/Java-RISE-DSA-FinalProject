@@ -15,4 +15,10 @@ int pop() {
         size--;
         return value;
     }
+ boolean isEmpty() {
+        return top == null;
+    }
+ int size() {
+        return size;
+    }
 
