@@ -22,4 +22,13 @@ final class StatsChart extends JPanel {
         int plotWidth = Math.max(1, width - left - right);
         int plotHeight = Math.max(1, height - top - bottom);
         boolean weekly = app.chartPeriod == null || "Weekly".equals(app.chartPeriod.getSelectedItem());
-       
+       int slots = weekly ? 8 : 6;
+        LocalDate today = LocalDate.now();
+        LocalDate start = weekly
+            ? today.with(DayOfWeek.MONDAY).minusWeeks(slots - 1)
+            : today.withDayOfMonth(1).minusMonths(slots - 1);
+        CountStack lost = app.createCountStack(slots);
+        CountStack returned = app.createCountStack(slots);
+        collectChartData(app.mainStack, start, today, weekly, lost, returned);
+        collectChartData(app.archiveStack, start, today, weekly, lost, returned);
+        collectChartData(app.deletedStack, start, today, weekly, lost,
