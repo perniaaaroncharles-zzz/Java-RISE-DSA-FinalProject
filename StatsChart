@@ -99,7 +99,6 @@ final class StatsChart extends JPanel {
         }
         while ((item = app.tempStack.pop()) != null) stack.push(item);
     }
-
          private void increment(LocalDate date, LocalDate start, LocalDate today,
             boolean weekly, CountStack values) {
         if (date.isBefore(start) || date.isAfter(today)) return;
