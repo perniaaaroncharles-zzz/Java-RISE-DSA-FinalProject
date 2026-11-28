@@ -59,4 +59,11 @@ final class StatsChart extends JPanel {
         }
         g.dispose();
     }
+
+        private void drawLine(Graphics2D g, CountStack values, int slots, int max,
+            int left, int top, int plotWidth, int plotHeight, Color color) {
+        g.setColor(color);
+        g.setStroke(new BasicStroke(2.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        int previousX = 0;
+        int previousY = 0;
         
