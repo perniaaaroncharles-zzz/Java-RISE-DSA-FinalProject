@@ -46,3 +46,5 @@ final class StatsChart extends JPanel {
             g.setColor(App.MUTED);
             g.drawString(Integer.toString(value), 8, y + 4);
         }
+
+        
