@@ -32,3 +32,7 @@ final class StatsChart extends JPanel {
         collectChartData(app.mainStack, start, today, weekly, lost, returned);
         collectChartData(app.archiveStack, start, today, weekly, lost, returned);
         collectChartData(app.deletedStack, start, today, weekly, lost,
+        int max = 1;
+        for (int i = 0; i < slots; i++) {
+            max = Math.max(max, Math.max(lost.getAt(i), returned.getAt(i)));
+        }
