@@ -1,1 +1,7 @@
+import java.io.IOException;
 
+final class CsvLineReader {
+    private final String line;
+    private int position;
+
+  
