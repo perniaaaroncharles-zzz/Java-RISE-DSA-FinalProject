@@ -47,4 +47,16 @@ final class StatsChart extends JPanel {
             g.drawString(Integer.toString(value), 8, y + 4);
         }
 
+        drawLine(g, lost, slots, max, left, top, plotWidth, plotHeight, App.TEAL);
+        drawLine(g, returned, slots, max, left, top, plotWidth, plotHeight, App.BLUE);
+        for (int i = 0; i < slots; i++) {
+            LocalDate labelDate = weekly ? start.plusWeeks(i) : start.plusMonths(i);
+            String label = weekly ? labelDate.format(DateTimeFormatter.ofPattern("MMM d"))
+                : labelDate.format(DateTimeFormatter.ofPattern("MMM"));
+            int x = left + (slots == 1 ? 0 : i * plotWidth / (slots - 1));
+            g.setColor(App.MUTED);
+            g.drawString(label, x - 15, height - 8);
+        }
+        g.dispose();
+    }
         
