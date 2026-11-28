@@ -1,1 +1,11 @@
+final class StatsChart extends JPanel {
+    private static final long serialVersionUID = 1L;
+    private final App app;
+
+    StatsChart(App app) {
+        this.app = app;
+        setOpaque(false);
+        setPreferredSize(new Dimension(620, 190));
+    }
+
 
