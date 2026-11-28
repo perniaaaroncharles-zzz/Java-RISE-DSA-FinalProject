@@ -8,3 +8,11 @@ final class CountStack {
         top = node;
         size++;
     }
+int pop() {
+        if (top == null) return 0;
+        int value = top.value;
+        top = top.next;
+        size--;
+        return value;
+    }
+
