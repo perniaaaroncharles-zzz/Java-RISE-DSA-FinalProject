@@ -1,0 +1,10 @@
+final class CountStack {
+    private CountNode top;
+    private int size;
+
+    void push(int value) {
+        CountNode node = new CountNode(value);
+        node.next = top;
+        top = node;
+        size++;
+    }
