@@ -21,4 +21,11 @@ int pop() {
  int size() {
         return size;
     }
-
+int getAt(int index) {
+        CountStack temp = new CountStack();
+        for (int i = 0; i < index && !isEmpty(); i++) temp.push(pop());
+        int value = pop();
+        push(value);
+        while (!temp.isEmpty()) push(temp.pop());
+        return value;
+    }
