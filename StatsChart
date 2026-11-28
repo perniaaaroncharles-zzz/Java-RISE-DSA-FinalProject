@@ -101,3 +101,12 @@ final class StatsChart extends JPanel {
         while ((item = app.tempStack.pop()) != null) stack.push(item);
     }
 
+         private void increment(LocalDate date, LocalDate start, LocalDate today,
+            boolean weekly, CountStack values) {
+        if (date.isBefore(start) || date.isAfter(today)) return;
+        long index = weekly
+            ? ChronoUnit.WEEKS.between(start.with(DayOfWeek.MONDAY), date.with(DayOfWeek.MONDAY))
+            : ChronoUnit.MONTHS.between(start.withDayOfMonth(1), date.withDayOfMonth(1));
+        if (index >= 0 && index < values.size()) values.incrementAt((int) index);
+    }
+}
