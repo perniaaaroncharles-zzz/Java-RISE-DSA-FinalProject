@@ -7,3 +7,12 @@ final class CsvLineReader {
     CsvLineReader(String line) {
         this.line = line;
     }
+
+int fieldCount() {
+        int fields = 1;
+        for (int i = 0; i < line.length(); i++) {
+            if (line.charAt(i) == ',') fields++;
+        }
+        return fields;
+    }
+
