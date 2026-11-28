@@ -33,3 +33,11 @@ int getAt(int index) {
         while (!temp.isEmpty()) push(temp.pop());
         return value;
     }
+
+ void incrementAt(int index) {
+        CountStack temp = new CountStack();
+        for (int i = 0; i < index && !isEmpty(); i++) temp.push(pop());
+        push(pop() + 1);
+        while (!temp.isEmpty()) push(temp.pop());
+    }
+}
