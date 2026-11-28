@@ -80,3 +80,24 @@ final class StatsChart extends JPanel {
         private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
             boolean weekly, CountStack lost, CountStack returned) {
         ItemNode item;
+
+         while ((item = stack.pop()) != null) {
+            try {
+                LocalDate reported = LocalDate.parse(item.date.length() >= 10
+                    ? item.date.substring(0, 10) : item.date);
+                if ("LOST".equals(item.reportType)) increment(reported, start, today, weekly, lost);
+            } catch (DateTimeParseException ignored) {
+            }
+            if ("Returned".equals(item.status)) {
+                String returnedDate = item.returnedDate.isEmpty() ? item.date : item.returnedDate;
+                if (returnedDate.length() >= 10) returnedDate = returnedDate.substring(0, 10);
+                try {
+                    increment(LocalDate.parse(returnedDate), start, today, weekly, returned);
+                } catch (DateTimeParseException ignored) {
+                }
+            }
+            app.tempStack.push(item);
+        }
+        while ((item = app.tempStack.pop()) != null) stack.push(item);
+    }
+
