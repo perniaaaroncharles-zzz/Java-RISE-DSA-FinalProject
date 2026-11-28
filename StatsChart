@@ -77,3 +77,6 @@ final class StatsChart extends JPanel {
             previousY = y;
         }
     }
+        private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
+            boolean weekly, CountStack lost, CountStack returned) {
+        ItemNode item;
