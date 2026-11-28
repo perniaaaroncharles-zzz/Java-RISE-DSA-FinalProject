@@ -7,7 +7,6 @@ final class StatsChart extends JPanel {
         setOpaque(false);
         setPreferredSize(new Dimension(620, 190));
     }
-
  @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
