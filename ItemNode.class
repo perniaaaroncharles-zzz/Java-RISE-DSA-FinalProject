@@ -35,7 +35,7 @@ final class ItemNode {
         this.date = date;
         this.location = location;
         this.status = status;
-        this.imagePath = imagePath == null ? "" : imagePath;
+        this.imagePath = imagePath == null ? "" : imagePath; 
 
     }
 
