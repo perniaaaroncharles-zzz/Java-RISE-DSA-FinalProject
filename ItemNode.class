@@ -29,7 +29,7 @@ final class ItemNode {
         this.college = college; 
         this.program = ""; 
         this.contact = contact;
-        this.itemName = itemName;
+        this.itemName = itemName; 
         this.description = description;
         this.category = category;
         this.date = date;
