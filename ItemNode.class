@@ -31,7 +31,7 @@ final class ItemNode {
         this.contact = contact;
         this.itemName = itemName; 
         this.description = description; 
-        this.category = category;
+        this.category = category; 
         this.date = date;
         this.location = location;
         this.status = status;
