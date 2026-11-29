@@ -19,7 +19,8 @@ final class ItemNode {
     String UndoLocation = "MAIN";
     ItemNode next; 
     
-    ItemNode(String id, String reportType, 
-    }
+    ItemNode(String id, String reportType, String reporterName, String studentId, String college, String contact, String itemName, String description, String category,
+            String date, String location, String status, String imagePath) {
+
 
 
