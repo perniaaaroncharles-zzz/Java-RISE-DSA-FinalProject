@@ -8,6 +8,9 @@ import java.awt.RenderingHints;
 import java.time.DayofWeek;
 import java.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+import java.time.format.DateTimeFormatter;
+import javax.swing.JPanel;
 
 
 final class StatsChart extends JPanel {
