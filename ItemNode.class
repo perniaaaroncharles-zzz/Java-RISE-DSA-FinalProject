@@ -23,7 +23,7 @@ final class ItemNode {
             String date, String location, String status, String imagePath) {
 
         this.id = id;
-        this.reportType = reportType;
+        this.reportType = reportType; 
         this.reporterName = reporterName;
         this.studentId = studentId;
         this.college = college;
@@ -36,7 +36,7 @@ final class ItemNode {
         this.location = location;
         this.status = status;
         this.imagePath = imagePath == null ? "" : imagePath;
-        
+
     }
 
 
