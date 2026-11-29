@@ -19,6 +19,7 @@ final class ItemNode {
     String UndoLocation = "MAIN";
     ItemNode next; 
     
+    ItemNode(String id, String reportType, 
     }
 
 
