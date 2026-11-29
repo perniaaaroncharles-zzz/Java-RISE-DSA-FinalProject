@@ -1,4 +1,5 @@
 import java.awt.BasicStroke;
+import java.awt.Color;
 
 
 final class StatsChart extends JPanel {
