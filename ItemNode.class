@@ -38,6 +38,17 @@ final class ItemNode {
         this.imagePath = imagePath == null ? "" : imagePath;      
 
     }
+   ItemNode(ItemNode item) {
+         this(item.id, item.reportType, item.reporterName, item.studentId, item.college,
+            item.contact, item.itemName, item.description, item.category, item.date,
+            item.location, item.status, item.imagePath);
+        this.program = item.program;
+        this.deletedDate = item.deletedDate;
+        this.returnedDate = item.returnedDate;
+        this.undoLocation = item.undoLocation;
+    }
+}
+
 
 
 
