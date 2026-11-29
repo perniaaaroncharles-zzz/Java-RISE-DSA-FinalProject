@@ -26,7 +26,7 @@ final class ItemNode {
         this.reportType = reportType; 
         this.reporterName = reporterName; 
         this.studentId = studentId; 
-        this.college = college;
+        this.college = college; 
         this.program = "";
         this.contact = contact;
         this.itemName = itemName;
