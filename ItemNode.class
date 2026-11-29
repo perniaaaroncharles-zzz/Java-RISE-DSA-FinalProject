@@ -22,7 +22,7 @@ final class ItemNode {
     ItemNode(String id, String reportType, String reporterName, String studentId, String college, String contact, String itemName, String description, String category,
             String date, String location, String status, String imagePath) {
 
-         this.id = id;
+        this.id = id;
         this.reportType = reportType;
         this.reporterName = reporterName;
         this.studentId = studentId;
