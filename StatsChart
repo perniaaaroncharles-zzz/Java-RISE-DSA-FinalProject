@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt. Graphics2D;
 import java.awt.RenderingHints;
 import java.time.DayofWeek;
+import java.LocalDate;
+
 
 final class StatsChart extends JPanel {
     private static final long serialVersionUID = 1L;
