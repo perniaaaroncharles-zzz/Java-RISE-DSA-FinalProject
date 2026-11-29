@@ -22,5 +22,21 @@ final class ItemNode {
     ItemNode(String id, String reportType, String reporterName, String studentId, String college, String contact, String itemName, String description, String category,
             String date, String location, String status, String imagePath) {
 
+         this.id = id;
+        this.reportType = reportType;
+        this.reporterName = reporterName;
+        this.studentId = studentId;
+        this.college = college;
+        this.program = "";
+        this.contact = contact;
+        this.itemName = itemName;
+        this.description = description;
+        this.category = category;
+        this.date = date;
+        this.location = location;
+        this.status = status;
+        this.imagePath = imagePath == null ? "" : imagePath;
+    }
+
 
 
