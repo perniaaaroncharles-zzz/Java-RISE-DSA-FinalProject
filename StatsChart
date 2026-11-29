@@ -1,3 +1,6 @@
+import java.awt.BasicStroke;
+
+
 final class StatsChart extends JPanel {
     private static final long serialVersionUID = 1L;
     private final App app;
