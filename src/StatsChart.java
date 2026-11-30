@@ -108,5 +108,7 @@ final class StatsChart extends JPanel {
             }
             app.tempStack.push(item);
         }
+        while ((item = app.tempStack.pop()) != null) stack.push(item);
+    }
     }
 }
