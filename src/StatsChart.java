@@ -88,5 +88,10 @@ final class StatsChart extends JPanel {
         }
         g.dispose();
     }
+    private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
+            boolean weekly, CountStack lost, CountStack returned) {
+        ItemNode item;
+        while ((item = stack.pop()) != null) {
+            try {
     }
 }
