@@ -7,4 +7,5 @@ final class ItemStack {
     }
 
    ItemNode pop() {
+       if(top==null){
 }
