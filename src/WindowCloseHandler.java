@@ -19,3 +19,6 @@ final class WindowCloseHandler extends WindowAdapter {
             int choice = JOptionPane.showConfirmDialog(app.frame,
                 "Could not save your data:\n" + exception.getMessage()
                     + "\n\nClose without saving?",
+                "Save failed", JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
+            if (choice == JOptionPane.YES_OPTION) {
+                app.frame.dispose();
