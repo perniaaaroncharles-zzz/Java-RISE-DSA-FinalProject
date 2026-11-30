@@ -19,7 +19,7 @@ final class StatsChart extends JPanel {
     StatsChart(App app) {
         this.app = app;
         setOpaque(false);
-        setPreferredSize(new Dimension(620, 190));
+        setPreferredSize(new Dimension(540, 140));
     }
  @Override
     protected void paintComponent(Graphics graphics) {
