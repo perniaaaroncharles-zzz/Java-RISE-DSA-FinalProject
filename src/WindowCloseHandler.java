@@ -9,3 +9,5 @@ final class WindowCloseHandler extends WindowAdapter {
     WindowCloseHandler(App app) {
         this.app = app;
     }
+
+    @Overrid
