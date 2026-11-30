@@ -46,3 +46,9 @@ final class ItemStack {
             }
             temp.push(found);
         }
+     while ((found = temp.pop()) != null) {
+            push(found);
+        }
+        return contains;
+    }
+}
