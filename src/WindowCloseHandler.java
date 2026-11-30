@@ -3,5 +3,5 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JOptionPane;
 
-inal class WindowCloseHandler extends WindowAdapter {
-    final App app;
+final class WindowCloseHandler extends WindowAdapter {
+    public final App app;
