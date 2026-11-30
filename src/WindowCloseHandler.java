@@ -22,3 +22,6 @@ final class WindowCloseHandler extends WindowAdapter {
                 "Save failed", JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
             if (choice == JOptionPane.YES_OPTION) {
                 app.frame.dispose();
+            }
+        }
+    }
