@@ -594,4 +594,98 @@ private static void configureTheme() {
         }
     }
 
+private void styleNavigationButton(JButton button, String page) {
+        boolean selected = pageTitle != null && page.equals(pageTitle.getText());
+        boolean hovered = button.getModel().isRollover();
+        button.setOpaque(true);
+        button.setBackground(selected
+            ? new Color(31, 78, 101)
+            : hovered ? new Color(27, 65, 87) : NAVY);
+        button.setForeground(selected ? Color.WHITE : new Color(208, 225, 233));
+        button.setBorder(selected
+            ? BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 3, 0, 0, TEAL),
+                BorderFactory.createEmptyBorder(12, 9, 12, 8))
+            : BorderFactory.createEmptyBorder(12, 12, 12, 8));
+    }
+
+    private JPanel buildMainContent() {
+        pageLayout = new CardLayout();
+        statsChart = new StatsChart(this);
+        pageHost = new JPanel(pageLayout);
+        pageHost.setBackground(CANVAS);
+        pageHost.setBorder(BorderFactory.createEmptyBorder(16, 26, 22, 26));
+        pageHost.add(buildDashboardPage(), "Dashboard");
+        pageHost.add(buildRecordsPage("All items", "all"), "All items");
+        pageHost.add(buildRecordsPage("Returned history", "returned"), "Returned history");
+        pageHost.add(buildRecordsPage("Deleted history", "deleted"), "Deleted history");
+        pageHost.setBackground(CANVAS);
+        return pageHost;
+    }
+
+    private JPanel buildDashboardPage() {
+        JPanel page = new JPanel(new BorderLayout(0, 16));
+        page.setBackground(CANVAS);
+        JPanel top = new JPanel(new BorderLayout(0, 18));
+        top.setOpaque(false);
+        JPanel welcome = new JPanel(new BorderLayout(0, 4));
+        welcome.setOpaque(false);
+        JLabel greeting = new JLabel("Good day, Welcome!");
+        greeting.setFont(new Font("Georgia", Font.BOLD, 21));
+        greeting.setForeground(INK);
+        JLabel date = new JLabel(LocalDate.now().toString() + "   ·   Your campus items at a glance");
+        date.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        date.setForeground(MUTED);
+        welcome.add(greeting, BorderLayout.NORTH);
+        welcome.add(date, BorderLayout.SOUTH);
+        top.add(welcome, BorderLayout.NORTH);
+
+        JPanel metrics = new JPanel(new GridBagLayout());
+        metrics.setOpaque(false);
+        activeCountLabel = new JLabel("0");
+        returnedCountLabel = new JLabel("0");
+        deletedCountLabel = new JLabel("0");
+        addMetric(metrics, 0, "Active reports", activeCountLabel, "Currently in the search pool", TEAL);
+        addMetric(metrics, 1, "Returned items", returnedCountLabel, "Resolved and archived", BLUE);
+        addMetric(metrics, 2, "Deleted history", deletedCountLabel, "Retained for review", new Color(232, 153, 86));
+        top.add(metrics, BorderLayout.CENTER);
+        page.add(top, BorderLayout.NORTH);
+        JPanel dashboardContent = new JPanel(new BorderLayout(0, 14));
+        dashboardContent.setOpaque(false);
+        dashboardContent.add(buildChartPanel(), BorderLayout.NORTH);
+        dashboardContent.add(buildLatestItemsPanel(), BorderLayout.CENTER);
+        page.add(dashboardContent, BorderLayout.CENTER);
+        return page;
+    }
+
+    private void addMetric(JPanel panel, int column, String title, JLabel value, String note, Color accent) {
+        JPanel card = RoundedStyle.panel(new BorderLayout(0, 9));
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createCompoundBorder(
+            RoundedStyle.border(new Color(224, 234, 237), 16),
+            BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 4, 0, 0, accent),
+                BorderFactory.createEmptyBorder(14, 18, 14, 18)
+            )
+        ));
+        JLabel heading = new JLabel(title);
+        heading.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        heading.setForeground(MUTED);
+        value.setFont(new Font("Georgia", Font.BOLD, 31));
+        value.setForeground(INK);
+        JLabel caption = new JLabel(note);
+        caption.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        caption.setForeground(MUTED);
+        card.add(heading, BorderLayout.NORTH);
+        card.add(value, BorderLayout.CENTER);
+        card.add(caption, BorderLayout.SOUTH);
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = column;
+        c.gridy = 0;
+        c.weightx = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.insets = new Insets(0, column == 0 ? 0 : 9, 0, column == 2 ? 0 : 9);
+        panel.add(card, c);
+    }
+
 
