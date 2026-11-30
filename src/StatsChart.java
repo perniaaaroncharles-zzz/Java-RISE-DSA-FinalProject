@@ -60,65 +60,6 @@ final class StatsChart extends JPanel {
             g.drawString(Integer.toString(value), 8, y + 4);
         }
 
-        drawLine(g, lost, slots, max, left, top, plotWidth, plotHeight, App.TEAL);
-        drawLine(g, returned, slots, max, left, top, plotWidth, plotHeight, App.BLUE);
-        for (int i = 0; i < slots; i++) {
-            LocalDate labelDate = weekly ? start.plusWeeks(i) : start.plusMonths(i);
-            String label = weekly ? labelDate.format(DateTimeFormatter.ofPattern("MMM d"))
-                : labelDate.format(DateTimeFormatter.ofPattern("MMM"));
-            int x = left + (slots == 1 ? 0 : i * plotWidth / (slots - 1));
-            g.setColor(App.MUTED);
-            g.drawString(label, x - 15, height - 8);
-        }
-        g.dispose();
-    }
-
-        private void drawLine(Graphics2D g, CountStack values, int slots, int max,
-            int left, int top, int plotWidth, int plotHeight, Color color) {
-        g.setColor(color);
-        g.setStroke(new BasicStroke(2.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        int previousX = 0;
-        int previousY = 0;
-
-
-        for (int i = 0; i < slots && !values.isEmpty(); i++) {
-            int x = left + (slots == 1 ? 0 : i * plotWidth / (slots - 1));
-            int y = top + plotHeight - (int) Math.round((double) values.pop() * plotHeight / max);
-            if (i > 0) g.drawLine(previousX, previousY, x, y);
-            g.fillOval(x - 4, y - 4, 8, 8);
-            previousX = x;
-            previousY = y;
-        }
-    }
-        private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
-            boolean weekly, CountStack lost, CountStack returned) {
-        ItemNode item;
-
-         while ((item = stack.pop()) != null) {
-            try {
-                LocalDate reported = LocalDate.parse(item.date.length() >= 10
-                    ? item.date.substring(0, 10) : item.date);
-                if ("LOST".equals(item.reportType)) increment(reported, start, today, weekly, lost);
-            } catch (DateTimeParseException ignored) {
-            }
-            if ("Returned".equals(item.status)) {
-                String returnedDate = item.returnedDate.isEmpty() ? item.date : item.returnedDate;
-                if (returnedDate.length() >= 10) returnedDate = returnedDate.substring(0, 10);
-                try {
-                    increment(LocalDate.parse(returnedDate), start, today, weekly, returned);
-                } catch (DateTimeParseException ignored) {
-                }
-            }
-            app.tempStack.push(item);
-        }
-        while ((item = app.tempStack.pop()) != null) stack.push(item);
-    }
-         private void increment(LocalDate date, LocalDate start, LocalDate today,
-            boolean weekly, CountStack values) {
-        if (date.isBefore(start) || date.isAfter(today)) return;
-        long index = weekly
-            ? ChronoUnit.WEEKS.between(start.with(DayOfWeek.MONDAY), date.with(DayOfWeek.MONDAY))
-            : ChronoUnit.MONTHS.between(start.withDayOfMonth(1), date.withDayOfMonth(1));
-        if (index >= 0 && index < values.size()) values.incrementAt((int) index);
+        
     }
 }
