@@ -940,3 +940,24 @@ private JPanel latestCards;
             panel.add(empty, c);
         }
     }
+
+private JPanel createItemCard(ItemNode item) {
+        JPanel card = RoundedStyle.panel(new BorderLayout(12, 0));
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createCompoundBorder(
+            RoundedStyle.border(new Color(223, 233, 236), 16),
+            BorderFactory.createEmptyBorder(10, 12, 10, 10)
+        ));
+        card.setPreferredSize(new Dimension(440, 198));
+        JLabel photo = new JLabel("No photo", SwingConstants.CENTER);
+        photo.setOpaque(true);
+        photo.setBackground(new Color(231, 241, 243));
+        photo.setForeground(MUTED);
+        photo.setPreferredSize(new Dimension(122, 158));
+        if (!item.imagePath.isEmpty()) {
+            ImageIcon icon = loadImageIcon(item.imagePath, 122, 158);
+            if (icon != null) {
+                photo.setText("");
+                photo.setIcon(icon);
+            }
+        }
