@@ -758,3 +758,58 @@ private JPanel buildChartPanel() {
         latestCards = cards;
         return panel;
     }
+
+private JPanel latestCards;
+
+    private JPanel buildRecordsPage(String title, String scope) {
+        JPanel page = new JPanel(new BorderLayout(0, 14));
+        page.setBackground(CANVAS);
+        JPanel heading = new JPanel(new BorderLayout(0, 4));
+        heading.setOpaque(false);
+        JLabel label = new JLabel(title);
+        label.setFont(new Font("Georgia", Font.BOLD, 20));
+        label.setForeground(INK);
+        String noteText = "all".equals(scope)
+            ? "Choose LOST or FOUND. Select a card to view its photo and full report."
+            : "Select a card to view its photo and full report details.";
+        JLabel note = new JLabel(noteText);
+        note.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        note.setForeground(MUTED);
+        JPanel headingText = new JPanel(new BorderLayout(0, 4));
+        headingText.setOpaque(false);
+        headingText.add(label, BorderLayout.NORTH);
+        headingText.add(note, BorderLayout.SOUTH);
+        heading.add(headingText, BorderLayout.CENTER);
+        if ("all".equals(scope)) {
+            styleInput(reportTypeFilter);
+            reportTypeFilter.setToolTipText("Show all item types, only lost items, or only found items");
+            reportTypeFilter.addActionListener(e -> refreshPage());
+            heading.add(reportTypeFilter, BorderLayout.EAST);
+        }
+        page.add(heading, BorderLayout.NORTH);
+        JPanel cards = new JPanel(new GridBagLayout());
+        cards.setBackground(CANVAS);
+        JScrollPane scroll = new JScrollPane(cards);
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        scroll.getViewport().setBackground(CANVAS);
+        page.add(scroll, BorderLayout.CENTER);
+        if ("all".equals(scope)) allCards = cards;
+        else if ("returned".equals(scope)) returnedCards = cards;
+        else deletedCards = cards;
+        return page;
+    }
+
+    private JPanel allCards;
+    private JPanel returnedCards;
+    private JPanel deletedCards;
+
+    private JPanel sectionPanel() {
+        JPanel panel = RoundedStyle.panel();
+        panel.setBackground(Color.WHITE);
+        panel.setBorder(BorderFactory.createCompoundBorder(
+            RoundedStyle.border(new Color(224, 234, 237), 16),
+            BorderFactory.createEmptyBorder(16, 18, 14, 18)
+        ));
+        return panel;
+    }
+
