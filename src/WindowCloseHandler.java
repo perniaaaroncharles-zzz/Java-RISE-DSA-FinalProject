@@ -13,3 +13,9 @@ final class WindowCloseHandler extends WindowAdapter {
     @Override
     public void windowClosing(WindowEvent event) {
         try {
+            app.saveData();
+            app.frame.dispose();
+        } catch (IOException exception) {
+            int choice = JOptionPane.showConfirmDialog(app.frame,
+                "Could not save your data:\n" + exception.getMessage()
+                    + "\n\nClose?",
