@@ -35,3 +35,7 @@ final class ItemStack {
             item.next = null;
         }
     }
+
+    boolean contains(String id) {
+        ItemStack temp = new ItemStack();
+        ItemNode found;
