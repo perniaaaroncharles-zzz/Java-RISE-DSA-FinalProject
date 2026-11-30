@@ -961,3 +961,63 @@ private JPanel createItemCard(ItemNode item) {
                 photo.setIcon(icon);
             }
         }
+
+JPanel details = new JPanel(new BorderLayout(0, 6));
+        details.setOpaque(false);
+        JLabel name = new JLabel(item.itemName);
+        name.setFont(new Font("Georgia", Font.BOLD, 17));
+        name.setForeground(INK);
+        JTextArea description = new JTextArea(item.description);
+        description.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        description.setForeground(MUTED);
+        description.setLineWrap(true);
+        description.setWrapStyleWord(true);
+        description.setEditable(false);
+        description.setOpaque(false);
+        description.setRows(2);
+        JLabel meta = new JLabel(item.reportType + "  ·  " + item.category + "  ·  " + item.status);
+        if (deletedStack.contains(item.id)) {
+            meta.setText(item.reportType + "  ·  " + item.category + "  ·  Deleted " + item.deletedDate);
+        }
+        meta.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        meta.setForeground(MUTED);
+        JLabel areaDate = new JLabel(item.location);
+        areaDate.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        areaDate.setForeground(MUTED);
+        JLabel reportedAt = new JLabel(item.date);
+        reportedAt.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        reportedAt.setForeground(MUTED);
+        JLabel reporter = new JLabel("By " + item.reporterName + "  ·  ID " + item.studentId);
+        reporter.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        reporter.setForeground(isResolved(item.status) ? BLUE : TEAL);
+        JLabel collegeContact = new JLabel(compactCollegeProgram(item) + "  ·  " + item.contact);
+        collegeContact.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        collegeContact.setForeground(MUTED);
+        details.add(name, BorderLayout.NORTH);
+        JPanel information = new JPanel(new GridBagLayout());
+        information.setOpaque(false);
+        GridBagConstraints infoConstraints = new GridBagConstraints();
+        infoConstraints.gridx = 0;
+        infoConstraints.weightx = 1;
+        infoConstraints.fill = GridBagConstraints.HORIZONTAL;
+        infoConstraints.anchor = GridBagConstraints.NORTHWEST;
+        infoConstraints.insets = new Insets(1, 0, 1, 0);
+        information.add(meta, infoConstraints);
+        infoConstraints.gridy = 1;
+        information.add(areaDate, infoConstraints);
+        infoConstraints.gridy++;
+        information.add(reportedAt, infoConstraints);
+        infoConstraints.gridy++;
+        information.add(reporter, infoConstraints);
+        infoConstraints.gridy++;
+        information.add(collegeContact, infoConstraints);
+        infoConstraints.gridy++;
+        information.add(description, infoConstraints);
+        details.add(information, BorderLayout.CENTER);
+        card.add(details, BorderLayout.CENTER);
+        card.add(photo, BorderLayout.EAST);
+        CardMouseHandler cardBehavior = new CardMouseHandler(this, card, item.id);
+        attachCardBehavior(card, cardBehavior);
+        return card;
+    }
+
