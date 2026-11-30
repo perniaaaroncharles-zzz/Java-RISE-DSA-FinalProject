@@ -98,5 +98,15 @@ final class StatsChart extends JPanel {
                 if ("LOST".equals(item.reportType)) increment(reported, start, today, weekly, lost);
             } catch (DateTimeParseException ignored) {
             }
+            if ("Returned".equals(item.status)) {
+                String returnedDate = item.returnedDate.isEmpty() ? item.date : item.returnedDate;
+                if (returnedDate.length() >= 10) returnedDate = returnedDate.substring(0, 10);
+                try {
+                    increment(LocalDate.parse(returnedDate), start, today, weekly, returned);
+                } catch (DateTimeParseException ignored) {
+                }
+            }
+            app.tempStack.push(item);
+        }
     }
 }
