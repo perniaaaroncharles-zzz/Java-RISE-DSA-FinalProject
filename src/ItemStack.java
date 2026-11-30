@@ -3,6 +3,8 @@ final class ItemStack {
 
     void push(ItemNode item) {
         item.next = top;
-        top = item; 
+        top = item;
     }
+
+   ItemNode pop() {
 }
