@@ -74,5 +74,10 @@ final class StatsChart extends JPanel {
                 g.fillRoundRect(barX, baseY - Math.max(barWidth, lostHeight), barWidth,
                     Math.max(barWidth, lostHeight), barWidth, barWidth);
             }
+            g.setColor(new Color(249, 115, 22));
+            if (returnedHeight > 0) {
+                g.fillRoundRect(barX + barWidth + 4, baseY - Math.max(barWidth, returnedHeight), barWidth,
+                    Math.max(barWidth, returnedHeight), barWidth, barWidth);
+            }
     }
 }
