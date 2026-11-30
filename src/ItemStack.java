@@ -25,3 +25,6 @@ final class ItemStack {
             count++;
             temp.push(item);
         }
+        while ((item = temp.pop()) != null) push(item);
+        return count;
+    }
