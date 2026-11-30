@@ -839,3 +839,104 @@ private JPanel latestCards;
             BorderFactory.createEmptyBorder(7, 9, 7, 9)
         ));
     }
+
+ private void showPage(String page) {
+        pageTitle.setText(page);
+        updateNavigationButtons();
+        if ("Dashboard".equals(page)) {
+            pageSubtitle.setText("A clear view of your campus lost and found.");
+        } else if ("All items".equals(page)) {
+            pageSubtitle.setText("Browse LOST and FOUND reports, then filter by report type.");
+        } else if ("Returned history".equals(page)) {
+            pageSubtitle.setText("Items with status Returned.");
+        } else {
+            pageSubtitle.setText("Deleted reports are retained here until history is cleared.");
+        }
+        pageLayout.show(pageHost, page);
+        refreshPage();
+    }
+
+    private void refreshPage() {
+        if (activeCountLabel == null) return;
+        activeCountLabel.setText(Integer.toString(mainStack.size()));
+        returnedCountLabel.setText(Integer.toString(archiveStack.size()));
+        deletedCountLabel.setText(Integer.toString(deletedStack.size()));
+        fillCards(latestCards, mainStack, "", 3);
+        fillCards(allCards, mainStack, "all", 0);
+        fillCards(returnedCards, archiveStack, "returned", 0);
+        fillCards(deletedCards, deletedStack, "deleted", 0);
+        if (statsChart != null) statsChart.repaint();
+    }
+
+    private void fillCards(JPanel panel, ItemStack stack, String scope, int limit) {
+        if (panel == null) return;
+        panel.removeAll();
+        addCardsFromStack(panel, stack, scope, limit);
+        panel.revalidate();
+        panel.repaint();
+    }
+
+    private void addCardsFromStack(JPanel panel, ItemStack stack, String scope, int limit) {
+        String keyword = searchField.getText().trim().toLowerCase();
+        String category = categoryFilter.getSelectedItem() == null
+            || "All categories".equals(categoryFilter.getSelectedItem())
+            ? "" : (String) categoryFilter.getSelectedItem();
+        String status = statusFilter.getSelectedItem() == null
+            || "All statuses".equals(statusFilter.getSelectedItem())
+            ? "" : (String) statusFilter.getSelectedItem();
+        int matchCount = 0;
+        ItemNode item;
+        while ((item = stack.pop()) != null) {
+            boolean include = (scope.isEmpty() || "all".equals(scope)
+                    || ("returned".equals(scope) && "Returned".equals(item.status)) || "deleted".equals(scope))
+                && (category.isEmpty() || category.equals(item.category))
+                && (status.isEmpty() || status.equals(item.status))
+                && (!"all".equals(scope) || reportTypeFilter.getSelectedItem() == null
+                    || "All types".equals(reportTypeFilter.getSelectedItem())
+                    || reportTypeFilter.getSelectedItem().equals(item.reportType))
+                && (keyword.isEmpty() || item.itemName.toLowerCase().contains(keyword)
+                    || item.description.toLowerCase().contains(keyword));
+            if (include && (limit == 0 || matchCount < limit)) {
+                displayStack.push(new ItemNode(item));
+                matchCount++;
+            }
+            tempStack.push(item);
+        }
+        while ((item = tempStack.pop()) != null) stack.push(item);
+        while ((item = displayStack.pop()) != null) tempStack.push(item);
+
+        if (matchCount > 0 && panel.getComponentCount() == 1
+                && "empty-placeholder".equals(panel.getComponent(0).getName())) {
+            panel.removeAll();
+        }
+        GridBagConstraints c = new GridBagConstraints();
+        int columns = scope.isEmpty() ? 2 : 3;
+        c.weightx = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.anchor = GridBagConstraints.NORTHWEST;
+        c.insets = new Insets(0, 0, 12, 12);
+        int startIndex = panel.getComponentCount();
+        int displayed = 0;
+        while ((item = tempStack.pop()) != null) {
+            ItemNode matched = item;
+            int position = startIndex++;
+            c.gridx = position % columns;
+            c.gridy = position / columns;
+            panel.add(createItemCard(matched), c);
+            displayed++;
+        }
+        if (displayed == 0 && panel.getComponentCount() == 0) {
+            JLabel empty = new JLabel("<html><div style='text-align:center;padding:24px'>"
+                + "<b>No matching items</b><br><span style='color:#718491'>"
+                + "Try changing the search or filters.</span></div></html>", SwingConstants.CENTER);
+            empty.setForeground(MUTED);
+            c.gridx = 0;
+            c.gridy = 0;
+            c.gridwidth = columns;
+            c.weighty = 1;
+            c.fill = GridBagConstraints.BOTH;
+            c.insets = new Insets(18, 0, 18, 0);
+            empty.setName("empty-placeholder");
+            panel.add(empty, c);
+        }
+    }
