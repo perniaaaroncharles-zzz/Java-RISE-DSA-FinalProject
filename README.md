@@ -17,8 +17,8 @@ java -cp bin App
 
 Sign in with the configured administrator credentials:
 
-- Username: `Chasss`
-- Password: `wendyyyy`
+- Username: `Admin`
+- Password: `12345`
 
 ## Using the application
 
