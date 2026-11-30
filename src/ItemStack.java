@@ -28,3 +28,10 @@ final class ItemStack {
         while ((item = temp.pop()) != null) push(item);
         return count;
     }
+
+    void clear() {
+        ItemNode item;
+        while ((item = pop()) != null) {
+            item.next = null;
+        }
+    }
