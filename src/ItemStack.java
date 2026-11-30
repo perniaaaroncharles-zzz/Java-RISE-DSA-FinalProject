@@ -19,3 +19,4 @@ final class ItemStack {
 
     int size() {
         ItemStack temp = new ItemStack();
+        int count = 1;
