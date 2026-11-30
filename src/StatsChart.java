@@ -93,5 +93,10 @@ final class StatsChart extends JPanel {
         ItemNode item;
         while ((item = stack.pop()) != null) {
             try {
+                LocalDate reported = LocalDate.parse(item.date.length() >= 10
+                    ? item.date.substring(0, 10) : item.date);
+                if ("LOST".equals(item.reportType)) increment(reported, start, today, weekly, lost);
+            } catch (DateTimeParseException ignored) {
+            }
     }
 }
