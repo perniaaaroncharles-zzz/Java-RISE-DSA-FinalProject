@@ -60,6 +60,19 @@ final class StatsChart extends JPanel {
             g.drawString(Integer.toString(value), 8, y + 4);
         }
 
-        
+        int groupWidth = Math.max(1, plotWidth / slots);
+        int barWidth = Math.max(5, Math.min(20, (groupWidth - 8) / 2));
+        int baseY = top + plotHeight;
+        for (int i = 0; i < slots; i++) {
+            int groupX = left + i * groupWidth;
+            int pairWidth = barWidth * 2 + 4;
+            int barX = groupX + (groupWidth - pairWidth) / 2;
+            int lostHeight = (int) Math.round((double) lost.getAt(i) * plotHeight / max);
+            int returnedHeight = (int) Math.round((double) returned.getAt(i) * plotHeight / max);
+            g.setColor(App.TEAL);
+            if (lostHeight > 0) {
+                g.fillRoundRect(barX, baseY - Math.max(barWidth, lostHeight), barWidth,
+                    Math.max(barWidth, lostHeight), barWidth, barWidth);
+            }
     }
 }
