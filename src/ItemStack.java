@@ -16,3 +16,6 @@ final class ItemStack {
         item.next = null;
         return item;
     }
+
+    int size() {
+        ItemStack temp = new ItemStack();
