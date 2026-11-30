@@ -10,4 +10,6 @@ final class WindowCloseHandler extends WindowAdapter {
         this.app = app;
     }
 
-    @Overrid
+    @Override
+    public void windowClosing(WindowEvent event) {
+        try {
