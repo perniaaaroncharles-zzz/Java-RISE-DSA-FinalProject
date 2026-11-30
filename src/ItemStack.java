@@ -6,7 +6,13 @@ final class ItemStack {
         top = item;
     }
 
-   ItemNode pop() {
+    ItemNode pop() {
        if(top==null){
        return null;
-}
+    }
+
+    ItemNode item = top;
+        top = item.next;
+        item.next = null;
+        return item;
+    }
