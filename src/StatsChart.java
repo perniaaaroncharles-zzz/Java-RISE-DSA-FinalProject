@@ -79,5 +79,14 @@ final class StatsChart extends JPanel {
                 g.fillRoundRect(barX + barWidth + 4, baseY - Math.max(barWidth, returnedHeight), barWidth,
                     Math.max(barWidth, returnedHeight), barWidth, barWidth);
             }
+            LocalDate labelDate = weekly ? start.plusWeeks(i) : start.plusMonths(i);
+            String label = weekly ? labelDate.format(DateTimeFormatter.ofPattern("MMM d"))
+                : labelDate.format(DateTimeFormatter.ofPattern("MMM"));
+            g.setColor(App.MUTED);
+            int labelWidth = g.getFontMetrics().stringWidth(label);
+            g.drawString(label, groupX + (groupWidth - labelWidth) / 2, height - 8);
+        }
+        g.dispose();
+    }
     }
 }
