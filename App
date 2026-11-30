@@ -209,4 +209,389 @@ private App() {
         return new String[0];
     }
 
+ private void populatePrograms(String preserveProgram) {
+        if (programCombo == null) return;
+        programCombo.removeAllItems();
+        programCombo.addItem("Select program");
+        String college = (String) collegeCombo.getSelectedItem();
+        for (String program : programsFor(college)) programCombo.addItem(program);
+        if (preserveProgram != null && !preserveProgram.isEmpty()) {
+            boolean present = false;
+            for (int i = 0; i < programCombo.getItemCount(); i++) {
+                if (preserveProgram.equals(programCombo.getItemAt(i))) present = true;
+            }
+            if (!present) programCombo.addItem(preserveProgram);
+            programCombo.setSelectedItem(preserveProgram);
+        }
+    }
+
+    private static void addReportTypes(JComboBox<String> combo, boolean includeAll) {
+        if (includeAll) combo.addItem("All types");
+        combo.addItem("LOST");
+        combo.addItem("FOUND");
+    }
+
+    private static void addCategories(JComboBox<String> combo) {
+        combo.addItem("Electronics");
+        combo.addItem("IDs & Cards");
+        combo.addItem("Wallets & Purses");
+        combo.addItem("Bags & Backpacks");
+        combo.addItem("Clothing & Wearables");
+        combo.addItem("Books & Notebooks");
+        combo.addItem("Stationery");
+        combo.addItem("Keys");
+        combo.addItem("Tumblers & Bottles");
+        combo.addItem("Miscellaneous");
+    }
+
+    private static void addStatuses(JComboBox<String> combo) {
+        combo.addItem("Active");
+        combo.addItem("Pending");
+        combo.addItem("Claimed");
+        combo.addItem("Returned");
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            configureTheme();
+            App app = new App();
+            if (app.authenticate()) {
+                try {
+                    app.start();
+                } catch (RuntimeException e) {
+                    e.printStackTrace();
+                    JOptionPane.showMessageDialog(null,
+                        "The application could not start:\n" + e.getMessage(),
+                        "Startup error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+    }
+
+private static void configureTheme() {
+        UIManager.put("Panel.background", CANVAS);
+        UIManager.put("OptionPane.background", Color.WHITE);
+        UIManager.put("OptionPane.messageForeground", INK);
+        UIManager.put("OptionPane.buttonBackground", TEAL);
+        UIManager.put("OptionPane.buttonForeground", Color.WHITE);
+        UIManager.put("Button.background", TEAL);
+        UIManager.put("Button.foreground", Color.WHITE);
+        UIManager.put("Button.focus", new Color(160, 220, 216));
+        UIManager.put("Button.select", new Color(11, 132, 132));
+        UIManager.put("TextField.background", Color.WHITE);
+        UIManager.put("TextField.foreground", INK);
+        UIManager.put("TextField.caretForeground", TEAL);
+        UIManager.put("PasswordField.background", Color.WHITE);
+        UIManager.put("PasswordField.foreground", INK);
+        UIManager.put("PasswordField.caretForeground", TEAL);
+        UIManager.put("TextArea.background", Color.WHITE);
+        UIManager.put("TextArea.foreground", INK);
+        UIManager.put("TextArea.caretForeground", TEAL);
+        UIManager.put("ComboBox.background", Color.WHITE);
+        UIManager.put("ComboBox.foreground", INK);
+        UIManager.put("ComboBox.selectionBackground", TEAL);
+        UIManager.put("ComboBox.selectionForeground", Color.WHITE);
+        UIManager.put("List.background", Color.WHITE);
+        UIManager.put("List.foreground", INK);
+        UIManager.put("List.selectionBackground", new Color(210, 239, 237));
+        UIManager.put("List.selectionForeground", NAVY);
+        UIManager.put("PopupMenu.background", Color.WHITE);
+        UIManager.put("PopupMenu.foreground", INK);
+        UIManager.put("MenuItem.background", Color.WHITE);
+        UIManager.put("MenuItem.foreground", INK);
+        UIManager.put("MenuItem.selectionBackground", new Color(210, 239, 237));
+        UIManager.put("MenuItem.selectionForeground", NAVY);
+        UIManager.put("ToolTip.background", NAVY);
+        UIManager.put("ToolTip.foreground", Color.WHITE);
+        UIManager.put("FileChooser.background", CANVAS);
+        UIManager.put("FileChooser.foreground", INK);
+        UIManager.put("Label.foreground", INK);
+        UIManager.put("ScrollPane.background", Color.WHITE);
+        UIManager.put("Separator.foreground", new Color(224, 234, 237));
+    }
+
+    private boolean authenticate() {
+        JTextField username = new JTextField(16);
+        JPasswordField password = new JPasswordField(16);
+        styleInput(username);
+        styleInput(password);
+        JPanel panel = RoundedStyle.panel(new BorderLayout(0, 0));
+        panel.setBackground(Color.WHITE);
+        panel.setBorder(RoundedStyle.border(new Color(220, 232, 236), 18));
+        JPanel banner = new JPanel(new BorderLayout(0, 5));
+        banner.setBackground(NAVY);
+        banner.setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        JPanel brand = new JPanel(new BorderLayout(12, 0));
+        brand.setOpaque(false);
+        JLabel logo = new JLabel(scaledBrandIcon(54, 54));
+        brand.add(logo, BorderLayout.WEST);
+        JLabel title = new JLabel("UniLost");
+        title.setFont(new Font("Georgia", Font.BOLD, 24));
+        title.setForeground(Color.WHITE);
+        JLabel subtitle = new JLabel("Administrator access  ·  Marinduque State University");
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subtitle.setForeground(new Color(204, 225, 235));
+        JPanel brandTitle = new JPanel(new BorderLayout(0, 3));
+        brandTitle.setOpaque(false);
+        brandTitle.add(title, BorderLayout.CENTER);
+        brand.add(brandTitle, BorderLayout.CENTER);
+        banner.add(brand, BorderLayout.NORTH);
+        banner.add(subtitle, BorderLayout.SOUTH);
+        panel.add(banner, BorderLayout.NORTH);
+        JPanel fields = new JPanel(new GridBagLayout());
+        fields.setBackground(Color.WHITE);
+        fields.setBorder(BorderFactory.createEmptyBorder(18, 22, 8, 22));
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(6, 5, 8, 5);
+        c.anchor = GridBagConstraints.WEST;
+        c.gridx = 0;
+        c.gridy = 0;
+        JLabel usernameLabel = new JLabel("Administrator username");
+        usernameLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        fields.add(usernameLabel, c);
+        c.gridx = 1;
+        fields.add(username, c);
+        c.gridx = 0;
+        c.gridy = 1;
+        JLabel passwordLabel = new JLabel("Password");
+        passwordLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        fields.add(passwordLabel, c);
+        c.gridx = 1;
+        fields.add(password, c);
+        panel.add(fields, BorderLayout.CENTER);
+
+        JDialog login = new JDialog((JFrame) null, "UniLost Administrator Login", true);
+        login.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        login.setContentPane(panel);
+        JButton loginButton = primaryButton("Sign in");
+        JButton cancelButton = secondaryButton("Exit");
+        JPanel actions = new JPanel(new GridBagLayout());
+        actions.setBackground(Color.WHITE);
+        actions.setBorder(BorderFactory.createEmptyBorder(4, 18, 16, 18));
+        GridBagConstraints actionConstraints = new GridBagConstraints();
+        actionConstraints.gridx = 0;
+        actionConstraints.weightx = 1;
+        actionConstraints.anchor = GridBagConstraints.EAST;
+        actionConstraints.insets = new Insets(0, 6, 0, 6);
+        actions.add(cancelButton, actionConstraints);
+        actionConstraints.gridx++;
+        actions.add(loginButton, actionConstraints);
+        panel.add(actions, BorderLayout.SOUTH);
+        loginAuthenticated = false;
+        loginButton.addActionListener(e -> {
+            if ("Admin".equals(username.getText())
+                && "12345".equals(new String(password.getPassword()))) {
+                loginAuthenticated = true;
+                login.dispose();
+            } else {
+                JOptionPane.showMessageDialog(login, "Invalid administrator credentials.",
+                    "Login failed", JOptionPane.ERROR_MESSAGE);
+                password.setText("");
+                password.requestFocusInWindow();
+            }
+        });
+        password.addActionListener(e -> loginButton.doClick());
+        cancelButton.addActionListener(e -> login.dispose());
+        login.getRootPane().setDefaultButton(loginButton);
+        login.pack();
+        login.setMinimumSize(new Dimension(520, 265));
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+        return loginAuthenticated;
+    }
+
+    private ImageIcon scaledBrandIcon(int width, int height) {
+        if (brandImage == null) return null;
+        double scale = Math.min((double) width / brandImage.getWidth(), (double) height / brandImage.getHeight());
+        return new ImageIcon(brandImage.getScaledInstance(
+            Math.max(1, (int) (brandImage.getWidth() * scale)),
+            Math.max(1, (int) (brandImage.getHeight() * scale)),
+            java.awt.Image.SCALE_SMOOTH
+        ));
+    }
+
+    private void start() {
+        try {
+            loadData();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null,
+                "Could not load " + DATA_FILE + ":\n" + e.getMessage(),
+                "Data loading error", JOptionPane.ERROR_MESSAGE);
+        }
+        buildWindow();
+        refreshPage();
+        frame.setVisible(true);
+    }
+
+    private void buildWindow() {
+        frame = new JFrame("UniLost | Marinduque State University");
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.setMinimumSize(new Dimension(1120, 720));
+        frame.setSize(1450, 900);
+        frame.setLocationRelativeTo(null);
+
+        JPanel root = new JPanel(new BorderLayout());
+        root.setBackground(CANVAS);
+        root.add(buildSidebar(), BorderLayout.WEST);
+        JPanel main = new JPanel(new BorderLayout());
+        main.setBackground(CANVAS);
+        main.add(buildHeader(), BorderLayout.NORTH);
+        main.add(buildMainContent(), BorderLayout.CENTER);
+        root.add(main, BorderLayout.CENTER);
+        frame.setContentPane(root);
+
+        frame.addWindowListener(new WindowCloseHandler(this));
+    }
+
+    private JPanel buildHeader() {
+        JPanel header = new JPanel(new BorderLayout(18, 0));
+        header.setOpaque(false);
+        header.setBorder(BorderFactory.createCompoundBorder(
+            RoundedStyle.border(new Color(255, 255, 255, 220), 18),
+            BorderFactory.createEmptyBorder(18, 28, 16, 28)
+        ));
+        JPanel titles = new JPanel(new BorderLayout(0, 4));
+        titles.setOpaque(false);
+        pageTitle = new JLabel("Dashboard");
+        pageTitle.setFont(new Font("Georgia", Font.BOLD, 25));
+        pageTitle.setForeground(INK);
+        pageSubtitle = new JLabel("A clear view of your campus lost and found.");
+        pageSubtitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        pageSubtitle.setForeground(MUTED);
+        titles.add(pageTitle, BorderLayout.NORTH);
+        titles.add(pageSubtitle, BorderLayout.SOUTH);
+        header.add(titles, BorderLayout.WEST);
+
+        JPanel controls = new JPanel(new GridBagLayout());
+        controls.setOpaque(false);
+        searchField.setToolTipText("Search item names and descriptions");
+        categoryFilter.addItem("All categories");
+        addCategories(categoryFilter);
+        statusFilter.addItem("All statuses");
+        addStatuses(statusFilter);
+        searchField.getDocument().addDocumentListener(new RefreshingDocumentListener(this::refreshPage));
+        categoryFilter.addActionListener(e -> refreshPage());
+        statusFilter.addActionListener(e -> refreshPage());
+        styleInput(searchField);
+        styleInput(categoryFilter);
+        styleInput(statusFilter);
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(0, 5, 0, 5);
+        c.gridx = 0;
+        controls.add(searchField, c);
+        c.gridx++;
+        controls.add(categoryFilter, c);
+        c.gridx++;
+        controls.add(statusFilter, c);
+        c.gridx++;
+        JButton searchButton = primaryButton("Search");
+        searchButton.addActionListener(e -> refreshPage());
+        controls.add(searchButton, c);
+        c.gridx++;
+        JButton clearFilters = secondaryButton("Clear");
+        clearFilters.setToolTipText("Clear keyword, category, and status filters");
+        clearFilters.addActionListener(e -> {
+            searchField.setText("");
+            categoryFilter.setSelectedIndex(0);
+            statusFilter.setSelectedIndex(0);
+            refreshPage();
+        });
+        controls.add(clearFilters, c);
+        c.gridx++;
+        JButton undoButton = secondaryButton("Undo");
+        undoButton.addActionListener(e -> undoLastChange());
+        controls.add(undoButton, c);
+        header.add(controls, BorderLayout.EAST);
+        updateNavigationButtons();
+        return header;
+    }
+
+    private JPanel buildSidebar() {
+        JPanel sidebar = new JPanel(new BorderLayout(0, 18));
+        sidebar.setPreferredSize(new Dimension(230, 0));
+        sidebar.setBackground(NAVY);
+        sidebar.setBorder(BorderFactory.createEmptyBorder(24, 16, 18, 16));
+        JPanel top = new JPanel(new BorderLayout(0, 26));
+        top.setOpaque(false);
+        JPanel brand = new JPanel(new BorderLayout(10, 0));
+        brand.setOpaque(false);
+        JLabel logo = new JLabel(scaledBrandIcon(46, 46));
+        brand.add(logo, BorderLayout.WEST);
+        JLabel brandText = new JLabel("<html><b style='font-size:18pt'>UniLost</b>"
+            + "<br><span style='color:#b7d5e0;font-size:9pt'>MSU Lost &amp; Found</span></html>");
+        brandText.setForeground(Color.WHITE);
+        brandText.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        brand.add(brandText, BorderLayout.CENTER);
+        top.add(brand, BorderLayout.NORTH);
+        navigationPanel = new JPanel(new GridBagLayout());
+        navigationPanel.setOpaque(false);
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = 0;
+        c.gridy = 0;
+        c.weightx = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.insets = new Insets(3, 0, 3, 0);
+        addNavigationButton(navigationPanel, c, "⌂", "Dashboard");
+        c.gridy++;
+        addNavigationButton(navigationPanel, c, "▦", "All items");
+        c.gridy++;
+        addNavigationButton(navigationPanel, c, "↩", "Returned history");
+        c.gridy++;
+        addNavigationButton(navigationPanel, c, "⌫", "Deleted history");
+        c.gridy++;
+        JButton addButton = primaryButton("+   New report");
+        addButton.setForeground(Color.WHITE);
+        addButton.addActionListener(e -> openReportDialog(false));
+        c.insets = new Insets(14, 0, 3, 0);
+        navigationPanel.add(addButton, c);
+        top.add(navigationPanel, BorderLayout.CENTER);
+        sidebar.add(top, BorderLayout.NORTH);
+
+        JPanel bottom = new JPanel(new GridBagLayout());
+        bottom.setOpaque(false);
+        JButton clearHistory = RoundedStyle.button("Clear history...");
+        clearHistory.setForeground(new Color(228, 238, 245));
+        clearHistory.setBackground(new Color(32, 63, 88));
+        clearHistory.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        clearHistory.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
+        clearHistory.addActionListener(e -> clearHistoryProtected());
+        GridBagConstraints bottomConstraints = new GridBagConstraints();
+        bottomConstraints.gridx = 0;
+        bottomConstraints.gridy = 0;
+        bottomConstraints.weightx = 1;
+        bottomConstraints.fill = GridBagConstraints.HORIZONTAL;
+        bottom.add(clearHistory, bottomConstraints);
+        JLabel user = new JLabel("<html><b>Desk Administrator</b><br><span style='color:#b7d5e0'>"
+            + "Marinduque State University</span></html>");
+        user.setForeground(Color.WHITE);
+        user.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        bottomConstraints.gridy++;
+        bottomConstraints.insets = new Insets(18, 4, 0, 0);
+        bottom.add(user, bottomConstraints);
+        sidebar.add(bottom, BorderLayout.SOUTH);
+        return sidebar;
+    }
+
+    private void addNavigationButton(JPanel navigation, GridBagConstraints c, String glyph, String page) {
+        JButton button = RoundedStyle.button(glyph + "    " + page);
+        button.setHorizontalAlignment(SwingConstants.LEFT);
+        button.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        button.putClientProperty("navigationPage", page);
+        button.getModel().addChangeListener(event -> styleNavigationButton(button, page));
+        styleNavigationButton(button, page);
+        button.addActionListener(e -> showPage(page));
+        navigation.add(button, c);
+    }
+
+    private void updateNavigationButtons() {
+        if (navigationPanel == null) return;
+        for (Component component : navigationPanel.getComponents()) {
+            if (component instanceof JButton) {
+                JButton button = (JButton) component;
+                Object page = button.getClientProperty("navigationPage");
+                if (page instanceof String) styleNavigationButton(button, (String) page);
+            }
+        }
+    }
+
 
