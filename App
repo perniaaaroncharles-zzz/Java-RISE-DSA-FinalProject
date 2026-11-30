@@ -116,3 +116,97 @@ public class App {
     private long nextId = System.currentTimeMillis();
     private boolean loginAuthenticated;
     private BufferedImage brandImage;
+
+private App() {
+        addReportTypes(reportTypeCombo, false);
+        addReportTypes(reportTypeFilter, true);
+        addCategories(categoryCombo);
+        addStatuses(statusCombo);
+        collegeCombo.addItem("Select college");
+        for (String college : COLLEGES) collegeCombo.addItem(college);
+        programCombo.addItem("Select program");
+        collegeCombo.addActionListener(e -> populatePrograms(null));
+        try {
+            brandImage = ImageIO.read(Paths.get("assets", "unilost-logo.png").toFile());
+            if (brandImage == null) {
+                throw new IOException("The logo file is not a supported image.");
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null,
+                "Could not load assets\\unilost-logo.png:\\n" + e.getMessage(),
+                "Logo loading error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private static String currentTimestamp() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    }
+
+    private static String[] programsFor(String college) {
+        if ("College of Allied Health Sciences (CAHS)".equals(college)) {
+            return new String[] {
+                "Bachelor of Science in Nursing (BSN)",
+                "Diploma in Midwifery / Bachelor of Science in Midwifery (BSM)"
+            };
+        }
+        if ("College of Arts and Social Sciences (CASS)".equals(college)) {
+            return new String[] {
+                "Bachelor of Arts in Communication (BAC)",
+                "Bachelor of Arts in English Language Studies (BAELS)",
+                "Bachelor of Science in Social Work (BSSW)"
+            };
+        }
+        if ("College of Business and Accountancy (CBA)".equals(college)) {
+            return new String[] {
+                "Bachelor of Science in Accountancy (BSA)",
+                "Bachelor of Science in Accounting Information System (BSAIS)",
+                "Bachelor of Science in Business Administration (BSBA)",
+                "Bachelor of Science in Entrepreneurship (BSEntrep)",
+                "Bachelor of Science in Tourism Management (BSTM)"
+            };
+        }
+        if ("College of Criminal Justice Education (CCJE)".equals(college)) {
+            return new String[] {
+                "Bachelor of Science in Criminology (BSCrim)",
+                "Bachelor of Science in Law Enforcement Administration (BSLEAD)"
+            };
+        }
+        if ("College of Education (COEd)".equals(college)) {
+            return new String[] {
+                "Bachelor of Secondary Education (BSEd) – Majors in Sciences, Mathematics, and Social Studies",
+                "Bachelor of Culture and Arts Education (BCAEd)",
+                "Bachelor of Technology and Livelihood Education (BTLEd) – Major in Home Economics",
+                "Certificate in Teachers Professional Education (CTPE)"
+            };
+        }
+        if ("College of Engineering (COE)".equals(college)) {
+            return new String[] {
+                "Bachelor of Science in Civil Engineering (BSCE)",
+                "Bachelor of Science in Computer Engineering (BSCpE)",
+                "Bachelor of Science in Electrical Engineering (BSEE)",
+                "Bachelor of Science in Electronics Engineering (BSECE)",
+                "Bachelor of Science in Mechanical Engineering (BSME)"
+            };
+        }
+        if ("College of Environmental Studies (CES)".equals(college)) {
+            return new String[] { "Bachelor of Science in Environmental Science (BSES)" };
+        }
+        if ("College of Governance (CoG)".equals(college)) {
+            return new String[] { "Bachelor of Public Administration (BPA)" };
+        }
+        if ("College of Industrial Technology (CIT)".equals(college)) {
+            return new String[] {
+                "Bachelor of Science in Industrial Technology (BIndTech) – Majors in Automotive, "
+                    + "Architectural Drafting, Electrical, Culinary Arts, Mechanical, and Welding Technology"
+            };
+        }
+        if ("College of Information and Computing Sciences (CICS)".equals(college)) {
+            return new String[] {
+                "Bachelor of Science in Information Systems (BSIS)",
+                "Bachelor of Science in Information Technology (BSIT)"
+            };
+        }
+        return new String[0];
+    }
+
+
