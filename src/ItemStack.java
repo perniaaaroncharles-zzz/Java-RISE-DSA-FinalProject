@@ -40,3 +40,9 @@ final class ItemStack {
         ItemStack temp = new ItemStack();
         ItemNode found;
         boolean contains = false;
+        while ((found = pop()) != null) {
+            if (found.id.equals(id)) {
+                contains = true;
+            }
+            temp.push(found);
+        }
