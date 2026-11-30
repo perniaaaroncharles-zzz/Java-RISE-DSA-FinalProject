@@ -688,4 +688,50 @@ private void styleNavigationButton(JButton button, String page) {
         panel.add(card, c);
     }
 
+private JPanel buildChartPanel() {
+        JPanel panel = sectionPanel();
+        panel.setLayout(new BorderLayout(12, 8));
+        JPanel heading = new JPanel(new BorderLayout());
+        heading.setOpaque(false);
+        JLabel title = new JLabel("Lost & returned trends");
+        title.setFont(new Font("Georgia", Font.BOLD, 17));
+        title.setForeground(INK);
+        JLabel caption = new JLabel("Reports recorded over time");
+        caption.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        caption.setForeground(MUTED);
+        JPanel labels = new JPanel(new BorderLayout(0, 3));
+        labels.setOpaque(false);
+        labels.add(title, BorderLayout.NORTH);
+        labels.add(caption, BorderLayout.SOUTH);
+        heading.add(labels, BorderLayout.WEST);
+        chartPeriod = new JComboBox<>();
+        chartPeriod.addItem("Weekly");
+        chartPeriod.addItem("Monthly");
+        styleInput(chartPeriod);
+        chartPeriod.addActionListener(e -> {
+            if (statsChart != null) statsChart.repaint();
+        });
+        heading.add(chartPeriod, BorderLayout.EAST);
+        panel.add(heading, BorderLayout.NORTH);
+        panel.add(statsChart, BorderLayout.CENTER);
+        JPanel legend = new JPanel(new GridBagLayout());
+        legend.setOpaque(false);
+        JLabel lostKey = legendItem("Lost reports", TEAL);
+        JLabel returnedKey = legendItem("Returned items", BLUE);
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = 0;
+        c.insets = new Insets(0, 0, 0, 18);
+        legend.add(lostKey, c);
+        c.gridx++;
+        legend.add(returnedKey, c);
+        panel.add(legend, BorderLayout.SOUTH);
+        panel.setPreferredSize(new Dimension(700, 230));
+        return panel;
+    }
 
+    private JLabel legendItem(String title, Color color) {
+        JLabel label = new JLabel("●  " + title);
+        label.setForeground(color);
+        label.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        return label;
+    }
