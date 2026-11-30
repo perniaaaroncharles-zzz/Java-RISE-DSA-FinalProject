@@ -813,3 +813,29 @@ private JPanel latestCards;
         return panel;
     }
 
+ private JButton primaryButton(String text) {
+        JButton button = RoundedStyle.button(text);
+        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setForeground(Color.WHITE);
+        button.setBackground(TEAL);
+        return button;
+    }
+
+    private JButton secondaryButton(String text) {
+        JButton button = RoundedStyle.button(text);
+        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setForeground(NAVY);
+        button.setBackground(new Color(231, 242, 245));
+        return button;
+    }
+
+    private void styleInput(JComponent component) {
+        component.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        component.setForeground(INK);
+        component.setBackground(Color.WHITE);
+        component.setOpaque(false);
+        component.setBorder(BorderFactory.createCompoundBorder(
+            RoundedStyle.border(new Color(198, 218, 223), 12),
+            BorderFactory.createEmptyBorder(7, 9, 7, 9)
+        ));
+    }
