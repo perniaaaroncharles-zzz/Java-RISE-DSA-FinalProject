@@ -735,3 +735,26 @@ private JPanel buildChartPanel() {
         label.setFont(new Font("Segoe UI", Font.BOLD, 12));
         return label;
     }
+
+ private JPanel buildLatestItemsPanel() {
+        JPanel panel = sectionPanel();
+        panel.setLayout(new BorderLayout(0, 12));
+        JPanel heading = new JPanel(new BorderLayout());
+        heading.setOpaque(false);
+        JLabel title = new JLabel("Latest active reports");
+        title.setFont(new Font("Georgia", Font.BOLD, 17));
+        title.setForeground(INK);
+        JButton viewAll = new JButton("View all  →");
+        viewAll.setBorderPainted(false);
+        viewAll.setContentAreaFilled(false);
+        viewAll.setForeground(BLUE);
+        viewAll.addActionListener(e -> showPage("All items"));
+        heading.add(title, BorderLayout.WEST);
+        heading.add(viewAll, BorderLayout.EAST);
+        panel.add(heading, BorderLayout.NORTH);
+        JPanel cards = new JPanel(new GridBagLayout());
+        cards.setOpaque(false);
+        panel.add(cards, BorderLayout.CENTER);
+        latestCards = cards;
+        return panel;
+    }
