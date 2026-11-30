@@ -50,7 +50,7 @@ final class StatsChart extends JPanel {
             max = Math.max(max, Math.max(lost.getAt(i), returned.getAt(i)));
         }
 
-        g.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        g.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         for (int tick = 0; tick <= 4; tick++) {
             int y = top + plotHeight - tick * plotHeight / 4;
             int value = (int) Math.round((double) max * tick / 4);
