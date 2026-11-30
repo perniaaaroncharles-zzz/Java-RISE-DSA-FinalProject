@@ -28,7 +28,7 @@ final class StatsChart extends JPanel {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         int width = getWidth();
         int height = getHeight();
-        int left = 42;
+        int left = 34;
         int right = 18;
         int top = 14;
         int bottom = 32;
@@ -44,7 +44,7 @@ final class StatsChart extends JPanel {
         CountStack returned = app.createCountStack(slots);
         collectChartData(app.mainStack, start, today, weekly, lost, returned);
         collectChartData(app.archiveStack, start, today, weekly, lost, returned);
-        collectChartData(app.deletedStack, start, today, weekly, lost,
+        collectChartData(app.deletedStack, start, today, weekly, lost, returned);
         int max = 1;
         for (int i = 0; i < slots; i++) {
             max = Math.max(max, Math.max(lost.getAt(i), returned.getAt(i)));
