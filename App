@@ -53,3 +53,66 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.ImageIcon;
 
+public class App {
+    private static final String DATA_FILE = "unilost_data.csv";
+    private static final String IMAGE_DIRECTORY = "unilost_images";
+    private static final Color NAVY = new Color(16, 43, 69);
+    static final Color TEAL = new Color(20, 163, 160);
+    static final Color BLUE = new Color(52, 120, 209);
+    private static final Color CANVAS = new Color(239, 246, 248);
+    private static final Color INK = new Color(26, 48, 65);
+    static final Color MUTED = new Color(111, 132, 145);
+    private static final String[] COLLEGES = {
+        "College of Allied Health Sciences (CAHS)",
+        "College of Arts and Social Sciences (CASS)",
+        "College of Business and Accountancy (CBA)",
+        "College of Criminal Justice Education (CCJE)",
+        "College of Education (COEd)",
+        "College of Engineering (COE)",
+        "College of Environmental Studies (CES)",
+        "College of Governance (CoG)",
+        "College of Industrial Technology (CIT)",
+        "College of Information and Computing Sciences (CICS)"
+    };
+    private static final String PROGRAM_NOT_RECORDED = "Not recorded (existing report)";
+    final ItemStack mainStack = new ItemStack();
+    final ItemStack tempStack = new ItemStack();
+    private final ItemStack displayStack = new ItemStack();
+    final ItemStack archiveStack = new ItemStack();
+    final ItemStack deletedStack = new ItemStack();
+    private final ItemStack undoStack = new ItemStack();
+    private final JTextField reporterField = new JTextField(18);
+    private final JTextField studentIdField = new JTextField(18);
+    private final JComboBox<String> collegeCombo = new JComboBox<>();
+    private final JComboBox<String> programCombo = new JComboBox<>();
+    private final JTextField contactField = new JTextField(18);
+    private final JTextField itemNameField = new JTextField(18);
+    private final JTextArea descriptionArea = new JTextArea(3, 18);
+    private final JComboBox<String> reportTypeCombo = new JComboBox<>();
+    private final JComboBox<String> categoryCombo = new JComboBox<>();
+    private final JTextField dateField = new JTextField(currentTimestamp(), 18);
+    private final JTextField locationField = new JTextField(18);
+    private final JComboBox<String> statusCombo = new JComboBox<>();
+    private final JTextField searchField = new JTextField(18);
+    private final JComboBox<String> categoryFilter = new JComboBox<>();
+    private final JComboBox<String> statusFilter = new JComboBox<>();
+    private final JComboBox<String> reportTypeFilter = new JComboBox<>();
+    private final JLabel imagePreview = new JLabel("No item photo selected", SwingConstants.CENTER);
+    JFrame frame;
+    private JPanel pageHost;
+    private JPanel reportFormPage;
+    private JPanel navigationPanel;
+    private String reportReturnPage = "Dashboard";
+    private CardLayout pageLayout;
+    private JLabel pageTitle;
+    private JLabel pageSubtitle;
+    private JLabel activeCountLabel;
+    private JLabel returnedCountLabel;
+    private JLabel deletedCountLabel;
+    JComboBox<String> chartPeriod;
+    private StatsChart statsChart;
+    private String selectedId;
+    private Path pendingImage;
+    private long nextId = System.currentTimeMillis();
+    private boolean loginAuthenticated;
+    private BufferedImage brandImage;
