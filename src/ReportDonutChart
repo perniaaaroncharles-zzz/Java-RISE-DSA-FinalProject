@@ -8,5 +8,13 @@ import java.awt.RenderingHints;
 import java.awt.geom.Arc2D;
 import javax.swing.JPanel;
 
+final class ReportsDonutChart extends JPanel {
+    private static final long serialVersionUID = 1L;
+    private final App app;
 
+    ReportsDonutChart(App app) {
+        this.app = app;
+        setOpaque(false);
+        setPreferredSize(new Dimension(200, 125));
+    }
 
