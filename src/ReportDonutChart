@@ -51,4 +51,10 @@ final class ReportsDonutChart extends JPanel {
             g.draw(new Arc2D.Double(x + inset, y + inset, ringDiameter, ringDiameter,
                 90, -360 * rate, Arc2D.OPEN));
         }
+            String percentage = Integer.toString((int) Math.round(rate * 100)) + "%";
+            int fontSize = Math.min(38, diameter / 4);
+            Font percentFont = new Font("Segoe UI", Font.BOLD, fontSize);
         
+        while (fontSize > 18 && g.getFontMetrics(percentFont).stringWidth(percentage) > ringDiameter -  {
+            percentFont = new Font("Segoe UI", Font.BOLD, --fontSize);
+        }
