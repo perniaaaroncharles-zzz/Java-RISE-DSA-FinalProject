@@ -30,3 +30,9 @@ final class ReportsDonutChart extends JPanel {
             g.dispose();
             return;
         }
+
+        int x = (getWidth() - diameter) / 2;
+        int y = (getHeight() - diameter) / 2;
+        int returned = app.returnedReportCount();
+        int total = app.totalReportCount();
+        double rate = total == 0 ? 0 : (double) returned / total;
