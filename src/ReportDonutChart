@@ -44,4 +44,4 @@ final class ReportsDonutChart extends JPanel {
 
         g.setStroke(new BasicStroke(strokeWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.setColor(new Color(15, 23, 42));
-        
+         g.draw(new Arc2D.Double(x + inset, y + inset, ringDiameter, ringDiameter, 0, 360, Arc2D.OPEN));
