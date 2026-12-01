@@ -36,3 +36,8 @@ final class ReportsDonutChart extends JPanel {
         int returned = app.returnedReportCount();
         int total = app.totalReportCount();
         double rate = total == 0 ? 0 : (double) returned / total;
+        int strokeWidth = Math.max(12, diameter / 10);
+        int inset = strokeWidth / 2 + 2;
+        int ringDiameter = diameter - inset * 2;
+        int centerX = x + diameter / 2;
+        int centerY = y + diameter / 2;
