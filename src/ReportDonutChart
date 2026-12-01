@@ -72,6 +72,14 @@ final class ReportsDonutChart extends JPanel {
         int textHeight = percentMetrics.getHeight() + captionMetrics.getHeight();
         int percentBaseline = centerY - textHeight / 2 + percentMetrics.getAscent();
         int captionBaseline = percentBaseline + percentMetrics.getDescent() + captionMetrics.getAscent();
+        g.setFont(percentFont);
+        g.drawString(percentage, centerX - percentageWidth / 2, percentBaseline);
+        g.setFont(captionFont);
+        g.setColor(new Color(111, 132, 145));
+        g.drawString(caption, centerX - captionWidth / 2, captionBaseline);
+        g.dispose();
+    }
+}
        
        
             
