@@ -64,6 +64,8 @@ final class ReportsDonutChart extends JPanel {
             int percentageWidth = g.getFontMetrics().stringWidth(percentage);
 
         String caption = returned + " returned";
+        Font captionFont = new Font("Segoe UI", Font.PLAIN, Math.max(10, fontSize / 3));
+       
        
             
 
