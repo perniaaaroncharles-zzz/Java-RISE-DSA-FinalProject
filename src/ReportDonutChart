@@ -41,3 +41,6 @@ final class ReportsDonutChart extends JPanel {
         int ringDiameter = diameter - inset * 2;
         int centerX = x + diameter / 2;
         int centerY = y + diameter / 2;
+
+        g.setStroke(new BasicStroke(strokeWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        
