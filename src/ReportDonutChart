@@ -55,7 +55,7 @@ final class ReportsDonutChart extends JPanel {
             int fontSize = Math.min(38, diameter / 4);
             Font percentFont = new Font("Segoe UI", Font.BOLD, fontSize);
         
-        while (fontSize > 18 && g.getFontMetrics(percentFont).stringWidth(percentage) > ringDiameter -  {
+        while (fontSize > 18 && g.getFontMetrics(percentFont).stringWidth(percentage) > ringDiameter - 8) {
             percentFont = new Font("Segoe UI", Font.BOLD, --fontSize); 
         }
 
