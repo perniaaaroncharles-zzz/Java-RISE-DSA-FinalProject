@@ -62,5 +62,8 @@ final class ReportsDonutChart extends JPanel {
             g.setFont(percentFont);
             g.setColor(new Color(15, 23, 42));
             int percentageWidth = g.getFontMetrics().stringWidth(percentage);
+
+        String caption = returned + " returned";
+       
             
 
