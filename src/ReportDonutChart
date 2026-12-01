@@ -43,4 +43,5 @@ final class ReportsDonutChart extends JPanel {
         int centerY = y + diameter / 2;
 
         g.setStroke(new BasicStroke(strokeWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(15, 23, 42));
         
