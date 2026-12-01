@@ -18,7 +18,7 @@ java -cp bin App
 Sign in with the configured administrator credentials:
 
 - Username: `Admin`
-- Password: `12345`
+- Password: `javarise`
 
 ## Using the application
 
