@@ -71,7 +71,7 @@ public class App {
         "College of Business and Accountancy (CBA)",
         "College of Criminal Justice Education (CCJE)",
         "College of Education (COEd)",
-        "College of Engineering (COE)",
+        "College of Engineering (CEng)",
         "College of Environmental Studies (CES)",
         "College of Governance (CoG)",
         "College of Industrial Technology (CIT)",
@@ -200,7 +200,7 @@ public class App {
                 "Certificate in Teachers Professional Education (CTPE)"
             };
         }
-        if ("College of Engineering (COE)".equals(college)) {
+        if ("College of Engineering (CEng)".equals(college)) {
             return new String[] {
                 "Bachelor of Science in Civil Engineering (BSCE)",
                 "Bachelor of Science in Computer Engineering (BSCpE)",
