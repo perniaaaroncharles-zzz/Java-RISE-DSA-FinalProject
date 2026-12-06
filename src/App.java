@@ -21,7 +21,6 @@ import java.awt.geom.RoundRectangle2D;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -58,7 +57,6 @@ import javax.swing.ImageIcon;
 public class App {
     private static final String DATA_FILE = "unilost_data.csv";
     private static final String IMAGE_DIRECTORY = "unilost_images";
-    private static final Path APP_DIRECTORY = locateApplicationDirectory();
     private static final Color NAVY = new Color(15, 23, 42);
     static final Color TEAL = new Color(13, 148, 136);
     private static final String ADMIN_PASSWORD = "javarise";
@@ -80,29 +78,6 @@ public class App {
         "College of Information and Computing Sciences (CICS)"
     };
     private static final String PROGRAM_NOT_RECORDED = "Not recorded (existing report)";
-
-    private static Path locateApplicationDirectory() {
-        try {
-            Path codeLocation = Paths.get(
-                App.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-            Path searchFrom = Files.isDirectory(codeLocation) ? codeLocation : codeLocation.getParent();
-            for (Path directory = searchFrom; directory != null; directory = directory.getParent()) {
-                if (Files.isDirectory(directory.resolve("assets"))) {
-                    return directory;
-                }
-            }
-            throw new IllegalStateException("Could not locate the application folder containing assets.");
-        } catch (URISyntaxException e) {
-            throw new IllegalStateException("Could not determine the application folder.", e);
-        }
-    }
-
-    private static Path resolveApplicationPath(String path) {
-        Path requestedPath = Paths.get(path.replace('\\', '/'));
-        return requestedPath.isAbsolute()
-            ? requestedPath
-            : APP_DIRECTORY.resolve(requestedPath).normalize();
-    }
 
     final ItemStack mainStack = new ItemStack();
     final ItemStack tempStack = new ItemStack();
@@ -164,8 +139,7 @@ public class App {
         programCombo.addItem("Select program");
         collegeCombo.addActionListener(e -> populatePrograms(null));
         try {
-            brandImage = ImageIO.read(resolveApplicationPath(
-                Paths.get("assets", "unilost-logo.png").toString()).toFile());
+            brandImage = ImageIO.read(Paths.get("assets", "unilost-logo.png").toFile());
             if (brandImage == null) {
                 throw new IOException("The logo file is not a supported image.");
             }
@@ -175,8 +149,7 @@ public class App {
                 "Logo loading error", JOptionPane.ERROR_MESSAGE);
         }
         try {
-            loginBannerImage = ImageIO.read(resolveApplicationPath(
-                Paths.get("assets", "login-team.jpg").toString()).toFile());
+            loginBannerImage = ImageIO.read(Paths.get("assets", "login-team.jpg").toFile());
             if (loginBannerImage == null) {
                 throw new IOException("The login banner file is not a supported image.");
             }
@@ -1471,7 +1444,7 @@ public class App {
 
     private ImageIcon loadImageIcon(String path, int width, int height) {
         try {
-            BufferedImage image = ImageIO.read(resolveApplicationPath(path).toFile());
+            BufferedImage image = ImageIO.read(Paths.get(path).toFile());
             if (image == null) return null;
             double scale = Math.min((double) width / image.getWidth(), (double) height / image.getHeight());
             return new ImageIcon(image.getScaledInstance(
@@ -1835,7 +1808,7 @@ public class App {
         if (imagePath == null || imagePath.isEmpty()) {
             return;
         }
-        Path path = resolveApplicationPath(imagePath);
+        Path path = Paths.get(imagePath);
         if (!Files.isRegularFile(path)) {
             imagePreview.setText("Saved photo unavailable");
             return;
@@ -2209,7 +2182,7 @@ public class App {
         String sourceName = pendingImage.getFileName().toString();
         int extensionIndex = sourceName.lastIndexOf('.');
         String extension = extensionIndex >= 0 ? sourceName.substring(extensionIndex) : ".img";
-        Path directory = resolveApplicationPath(IMAGE_DIRECTORY);
+        Path directory = Paths.get(IMAGE_DIRECTORY);
         Files.createDirectories(directory);
         Path destination = directory.resolve(id + "_" + System.nanoTime() + extension);
         Files.copy(pendingImage, destination, StandardCopyOption.REPLACE_EXISTING);
@@ -2299,7 +2272,7 @@ public class App {
     }
 
     void saveData() throws IOException {
-        Path file = resolveApplicationPath(DATA_FILE);
+        Path file = Paths.get(DATA_FILE);
         try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             writeStack(writer, mainStack, "MAIN");
             writeStack(writer, archiveStack, "ARCHIVE");
@@ -2353,7 +2326,7 @@ public class App {
     }
 
     private void loadData() throws IOException {
-        Path file = resolveApplicationPath(DATA_FILE);
+        Path file = Paths.get(DATA_FILE);
         if (!Files.exists(file)) {
             return;
         }
