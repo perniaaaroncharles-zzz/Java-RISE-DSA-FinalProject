@@ -10,17 +10,14 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JPanel;
-
     final class StatsChart extends JPanel {
         private static final long serialVersionUID = 1L;
         private final App app;
-
         StatsChart(App app) {
             this.app = app;
             setOpaque(false);
             setPreferredSize(new Dimension(540, 140));
         }
-
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -49,7 +46,6 @@ import javax.swing.JPanel;
         for (int i = 0; i < slots; i++) {
             max = Math.max(max, Math.max(lost.getAt(i), returned.getAt(i)));
         }
-
         g.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         for (int tick = 0; tick <= 4; tick++) {
             int y = top + plotHeight - tick * plotHeight / 4;
@@ -87,7 +83,6 @@ import javax.swing.JPanel;
         }
         g.dispose();
     }
-
     private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
             boolean weekly, CountStack lost, CountStack returned) {
         ItemNode item;
@@ -110,7 +105,6 @@ import javax.swing.JPanel;
         }
         while ((item = app.tempStack.pop()) != null) stack.push(item);
     }
-
     private void increment(LocalDate date, LocalDate start, LocalDate today,
             boolean weekly, CountStack values) {
         if (date.isBefore(start) || date.isAfter(today)) return;
