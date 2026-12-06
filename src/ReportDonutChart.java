@@ -8,17 +8,14 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.Arc2D;
 import javax.swing.JPanel;
-
 final class ReportsDonutChart extends JPanel {
     private static final long serialVersionUID = 1L;
     private final App app; 
-
     ReportsDonutChart(App app) {
         this.app = app;
         setOpaque(false);
         setPreferredSize(new Dimension(200, 125));
     }
-
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -40,7 +37,6 @@ final class ReportsDonutChart extends JPanel {
         int ringDiameter = diameter - inset * 2;
         int centerX = x + diameter / 2;
         int centerY = y + diameter / 2;
-
         g.setStroke(new BasicStroke(strokeWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.setColor(new Color(15, 23, 42));
         g.draw(new Arc2D.Double(x + inset, y + inset, ringDiameter, ringDiameter, 0, 360, Arc2D.OPEN));
@@ -49,7 +45,6 @@ final class ReportsDonutChart extends JPanel {
             g.draw(new Arc2D.Double(x + inset, y + inset, ringDiameter, ringDiameter,
                 90, -360 * rate, Arc2D.OPEN));
         }
-
         String percentage = Integer.toString((int) Math.round(rate * 100)) + "%";
         int fontSize = Math.min(38, diameter / 4);
         Font percentFont = new Font("Segoe UI", Font.BOLD, fontSize);
