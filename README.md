@@ -8,7 +8,6 @@ in arrays or Java collection classes.
 
 ## Run
 
-
 Sign in with the configured administrator credentials:
 
 - Username: `Admin`
