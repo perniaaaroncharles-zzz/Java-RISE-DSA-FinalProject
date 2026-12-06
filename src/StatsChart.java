@@ -4,24 +4,24 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import java.time.DayofWeek;
-import java.LocalDate;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JPanel;
 
+    final class StatsChart extends JPanel {
+        private static final long serialVersionUID = 1L;
+        private final App app;
 
-final class StatsChart extends JPanel {
-    private static final long serialVersionUID = 1L;
-    private final App app;
+        StatsChart(App app) {
+            this.app = app;
+            setOpaque(false);
+            setPreferredSize(new Dimension(540, 140));
+        }
 
-    StatsChart(App app) {
-        this.app = app;
-        setOpaque(false);
-        setPreferredSize(new Dimension(540, 140));
-    }
- @Override
+    @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         Graphics2D g = (Graphics2D) graphics.create();
@@ -35,7 +35,7 @@ final class StatsChart extends JPanel {
         int plotWidth = Math.max(1, width - left - right);
         int plotHeight = Math.max(1, height - top - bottom);
         boolean weekly = app.chartPeriod == null || "Weekly".equals(app.chartPeriod.getSelectedItem());
-       int slots = weekly ? 8 : 6;
+        int slots = weekly ? 8 : 6;
         LocalDate today = LocalDate.now();
         LocalDate start = weekly
             ? today.with(DayOfWeek.MONDAY).minusWeeks(slots - 1)
@@ -59,7 +59,6 @@ final class StatsChart extends JPanel {
             g.setColor(App.MUTED);
             g.drawString(Integer.toString(value), 8, y + 4);
         }
-
         int groupWidth = Math.max(1, plotWidth / slots);
         int barWidth = Math.max(5, Math.min(20, (groupWidth - 8) / 2));
         int baseY = top + plotHeight;
@@ -88,6 +87,7 @@ final class StatsChart extends JPanel {
         }
         g.dispose();
     }
+
     private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
             boolean weekly, CountStack lost, CountStack returned) {
         ItemNode item;
@@ -110,7 +110,6 @@ final class StatsChart extends JPanel {
         }
         while ((item = app.tempStack.pop()) != null) stack.push(item);
     }
-
 
     private void increment(LocalDate date, LocalDate start, LocalDate today,
             boolean weekly, CountStack values) {
