@@ -11,8 +11,8 @@ in arrays or Java collection classes.
 Install a Java Development Kit (JDK 8 or newer), then extract the downloaded ZIP
 and run the launcher from the extracted project folder:
 
-- **Windows:** double-click `UniLost.bat`.
-- **macOS/Linux:** run `sh run.sh` in a terminal.
+- Windows: double-click `UniLost.bat`.
+
 
 The launchers locate Java from `JAVA_HOME` or `PATH` and compile the included
 sources before starting. If Java is not found, install a JDK and try again.
