@@ -3,10 +3,18 @@
 UniLost is a Java Swing lost-and-found manager for the Marinduque State University
 desk administrator. It uses custom linked stacks for active records, resolved
 and deleted history, traversal buffers, undo history, item-card traversal, and
-the graph's count series. Application record and statistics data are not stored
-in arrays or Java collection classes.
+the graph's count series. **The project uses linked stacks as the sole data
+structure for application records and statistics.** Application record and
+statistics data are not stored in arrays or Java collection classes.
 
 ## Run
+
+### Java Development Kit required
+
+UniLost requires a **Java Development Kit (JDK)** to compile and run. A JRE
+alone is not sufficient. Install JDK 17 or a newer supported JDK and make sure
+`javac` and `java` are available on your Windows `PATH`.
+
 
 Sign in with the configured administrator credentials:
 
