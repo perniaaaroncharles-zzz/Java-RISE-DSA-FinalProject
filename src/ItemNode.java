@@ -1,7 +1,7 @@
 final class ItemNode {
     final String id;
     String reportType;
-    String reportName;
+    String reporterName;
     String studentId;
     String college;
     String program;
@@ -13,33 +13,32 @@ final class ItemNode {
     String location;
     String status;
     String imagePath;
-    String deletePath;
-    String returnDate = "";
-    String deleteDate = "";
-    String UndoLocation = "MAIN";
-    ItemNode next; 
-    
-    ItemNode(String id, String reportType, String reporterName, String studentId, String college, String contact, String itemName, String description, String category,
-            String date, String location, String status, String imagePath) {
+    String deletedDate = "";
+    String returnedDate = "";
+    String undoLocation = "MAIN";
+    ItemNode next;
 
+    ItemNode(String id, String reportType, String reporterName, String studentId,
+            String college, String contact, String itemName, String description, String category,
+            String date, String location, String status, String imagePath) {
         this.id = id;
-        this.reportType = reportType; 
-        this.reporterName = reporterName; 
-        this.studentId = studentId; 
-        this.college = college; 
-        this.program = ""; 
+        this.reportType = reportType;
+        this.reporterName = reporterName;
+        this.studentId = studentId;
+        this.college = college;
+        this.program = "";
         this.contact = contact;
-        this.itemName = itemName; 
-        this.description = description; 
-        this.category = category; 
+        this.itemName = itemName;
+        this.description = description;
+        this.category = category;
         this.date = date;
         this.location = location;
-        this.status = status; 
-        this.imagePath = imagePath == null ? "" : imagePath;      
-
+        this.status = status;
+        this.imagePath = imagePath == null ? "" : imagePath;
     }
-   ItemNode(ItemNode item) {
-         this(item.id, item.reportType, item.reporterName, item.studentId, item.college,
+
+    ItemNode(ItemNode item) {
+        this(item.id, item.reportType, item.reporterName, item.studentId, item.college,
             item.contact, item.itemName, item.description, item.category, item.date,
             item.location, item.status, item.imagePath);
         this.program = item.program;
@@ -48,7 +47,3 @@ final class ItemNode {
         this.undoLocation = item.undoLocation;
     }
 }
-
-
-
-
