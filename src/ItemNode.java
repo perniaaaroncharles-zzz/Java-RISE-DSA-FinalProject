@@ -17,7 +17,6 @@ final class ItemNode {
     String returnedDate = "";
     String undoLocation = "MAIN";
     ItemNode next;
-
     ItemNode(String id, String reportType, String reporterName, String studentId,
             String college, String contact, String itemName, String description, String category,
             String date, String location, String status, String imagePath) {
@@ -36,7 +35,6 @@ final class ItemNode {
         this.status = status;
         this.imagePath = imagePath == null ? "" : imagePath;
     }
-
     ItemNode(ItemNode item) {
         this(item.id, item.reportType, item.reporterName, item.studentId, item.college,
             item.contact, item.itemName, item.description, item.category, item.date,
