@@ -21,6 +21,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -57,6 +58,7 @@ import javax.swing.ImageIcon;
 public class App {
     private static final String DATA_FILE = "unilost_data.csv";
     private static final String IMAGE_DIRECTORY = "unilost_images";
+    private static final Path APPLICATION_DIRECTORY = locateApplicationDirectory();
     private static final Color NAVY = new Color(15, 23, 42);
     static final Color TEAL = new Color(13, 148, 136);
     private static final String ADMIN_PASSWORD = "javarise";
@@ -139,7 +141,7 @@ public class App {
         programCombo.addItem("Select program");
         collegeCombo.addActionListener(e -> populatePrograms(null));
         try {
-            brandImage = ImageIO.read(Paths.get("assets", "unilost-logo.png").toFile());
+            brandImage = ImageIO.read(applicationPath(Paths.get("assets", "unilost-logo.png")).toFile());
             if (brandImage == null) {
                 throw new IOException("The logo file is not a supported image.");
             }
@@ -148,16 +150,34 @@ public class App {
                 "Could not load assets\\unilost-logo.png:\\n" + e.getMessage(),
                 "Logo loading error", JOptionPane.ERROR_MESSAGE);
         }
-        try {
-            loginBannerImage = ImageIO.read(Paths.get("assets", "login-team.jpg").toFile());
-            if (loginBannerImage == null) {
-                throw new IOException("The login banner file is not a supported image.");
+        Path bannerPath = applicationPath(Paths.get("assets", "login-team.jpg"));
+        if (Files.isRegularFile(bannerPath)) {
+            try {
+                loginBannerImage = ImageIO.read(bannerPath.toFile());
+            } catch (IOException e) {
+                System.err.println("Could not load optional assets\\login-team.jpg: " + e.getMessage());
             }
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(null,
-                "Could not load assets\\login-team.jpg:\\n" + e.getMessage(),
-                "Login banner loading error", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private static Path locateApplicationDirectory() {
+        try {
+            Path location = Paths.get(App.class.getProtectionDomain().getCodeSource()
+                .getLocation().toURI()).toAbsolutePath();
+            if (!Files.isDirectory(location)) location = location.getParent();
+            for (Path candidate = location; candidate != null; candidate = candidate.getParent()) {
+                if (Files.isRegularFile(candidate.resolve("assets").resolve("unilost-logo.png"))) {
+                    return candidate;
+                }
+            }
+        } catch (URISyntaxException e) {
+            throw new IllegalStateException("Could not locate the application folder.", e);
+        }
+        throw new IllegalStateException("Could not find assets\\unilost-logo.png beside the application.");
+    }
+
+    private static Path applicationPath(Path path) {
+        return path.isAbsolute() ? path : APPLICATION_DIRECTORY.resolve(path);
     }
 
     private static String currentTimestamp() {
@@ -1444,7 +1464,7 @@ public class App {
 
     private ImageIcon loadImageIcon(String path, int width, int height) {
         try {
-            BufferedImage image = ImageIO.read(Paths.get(path).toFile());
+            BufferedImage image = ImageIO.read(applicationPath(Paths.get(path)).toFile());
             if (image == null) return null;
             double scale = Math.min((double) width / image.getWidth(), (double) height / image.getHeight());
             return new ImageIcon(image.getScaledInstance(
@@ -1808,7 +1828,7 @@ public class App {
         if (imagePath == null || imagePath.isEmpty()) {
             return;
         }
-        Path path = Paths.get(imagePath);
+        Path path = applicationPath(Paths.get(imagePath));
         if (!Files.isRegularFile(path)) {
             imagePreview.setText("Saved photo unavailable");
             return;
@@ -2182,7 +2202,7 @@ public class App {
         String sourceName = pendingImage.getFileName().toString();
         int extensionIndex = sourceName.lastIndexOf('.');
         String extension = extensionIndex >= 0 ? sourceName.substring(extensionIndex) : ".img";
-        Path directory = Paths.get(IMAGE_DIRECTORY);
+        Path directory = applicationPath(Paths.get(IMAGE_DIRECTORY));
         Files.createDirectories(directory);
         Path destination = directory.resolve(id + "_" + System.nanoTime() + extension);
         Files.copy(pendingImage, destination, StandardCopyOption.REPLACE_EXISTING);
@@ -2272,7 +2292,7 @@ public class App {
     }
 
     void saveData() throws IOException {
-        Path file = Paths.get(DATA_FILE);
+        Path file = applicationPath(Paths.get(DATA_FILE));
         try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             writeStack(writer, mainStack, "MAIN");
             writeStack(writer, archiveStack, "ARCHIVE");
@@ -2326,7 +2346,7 @@ public class App {
     }
 
     private void loadData() throws IOException {
-        Path file = Paths.get(DATA_FILE);
+        Path file = applicationPath(Paths.get(DATA_FILE));
         if (!Files.exists(file)) {
             return;
         }
