@@ -8,14 +8,6 @@ in arrays or Java collection classes.
 
 ## Run
 
-Install a Java Development Kit (JDK 8 or newer), then extract the downloaded ZIP
-and run the launcher from the extracted project folder:
-
-- Windows: double-click `UniLost.bat`.
-
-
-The launchers locate Java from `JAVA_HOME` or `PATH` and compile the included
-sources before starting. If Java is not found, install a JDK and try again.
 
 Sign in with the configured administrator credentials:
 
@@ -54,10 +46,11 @@ Sign in with the configured administrator credentials:
 
 Records in the active, returned, and deleted stacks are saved to
 `unilost_data.csv` when the application closes and reloaded on the next launch.
-The application locates its folder from the running class files, so the CSV
-and `unilost_images` folder stay beside the application assets regardless of
-the terminal's current directory. Keep the CSV file and `unilost_images`
-folder together with the application when moving its data to another computer.
+The application locates its folder from the running class files and searches
+upward for `assets`, so the CSV and `unilost_images` folder are kept beside the
+application assets regardless of the terminal's current directory. Keep the
+CSV file and `unilost_images` folder together with the application when moving
+the application data to another computer.
 
-The UniLost branding image is loaded from `assets\unilost-logo.png`. The login
-banner at `assets\login-team.jpg` is optional.
+The UniLost branding image and login banner are loaded from
+`assets\unilost-logo.png` and `assets\login-team.jpg` in the application folder.
