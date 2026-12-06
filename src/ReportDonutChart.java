@@ -2,6 +2,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -10,7 +11,7 @@ import javax.swing.JPanel;
 
 final class ReportsDonutChart extends JPanel {
     private static final long serialVersionUID = 1L;
-    private final App app;
+    private final App app; 
 
     ReportsDonutChart(App app) {
         this.app = app;
@@ -18,19 +19,17 @@ final class ReportsDonutChart extends JPanel {
         setPreferredSize(new Dimension(200, 125));
     }
 
- @Override
+    @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         Graphics2D g = (Graphics2D) graphics.create();
-
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-             int diameter = Math.max(0, Math.min(Math.min(getWidth() - 16, getHeight() - 12), 180));
+        int diameter = Math.max(0, Math.min(Math.min(getWidth() - 16, getHeight() - 12), 180));
         if (diameter < 18) {
             g.dispose();
             return;
         }
-
         int x = (getWidth() - diameter) / 2;
         int y = (getHeight() - diameter) / 2;
         int returned = app.returnedReportCount();
@@ -45,24 +44,21 @@ final class ReportsDonutChart extends JPanel {
         g.setStroke(new BasicStroke(strokeWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.setColor(new Color(15, 23, 42));
         g.draw(new Arc2D.Double(x + inset, y + inset, ringDiameter, ringDiameter, 0, 360, Arc2D.OPEN));
-
-         if (rate > 0) {
+        if (rate > 0) {
             g.setColor(App.TEAL);
             g.draw(new Arc2D.Double(x + inset, y + inset, ringDiameter, ringDiameter,
                 90, -360 * rate, Arc2D.OPEN));
         }
-            String percentage = Integer.toString((int) Math.round(rate * 100)) + "%";
-            int fontSize = Math.min(38, diameter / 4);
-            Font percentFont = new Font("Segoe UI", Font.BOLD, fontSize);
-        
+
+        String percentage = Integer.toString((int) Math.round(rate * 100)) + "%";
+        int fontSize = Math.min(38, diameter / 4);
+        Font percentFont = new Font("Segoe UI", Font.BOLD, fontSize);
         while (fontSize > 18 && g.getFontMetrics(percentFont).stringWidth(percentage) > ringDiameter - 8) {
-            percentFont = new Font("Segoe UI", Font.BOLD, --fontSize); 
+            percentFont = new Font("Segoe UI", Font.BOLD, --fontSize);
         }
-
-            g.setFont(percentFont);
-            g.setColor(new Color(15, 23, 42));
-            int percentageWidth = g.getFontMetrics().stringWidth(percentage);
-
+        g.setFont(percentFont);
+        g.setColor(new Color(15, 23, 42));
+        int percentageWidth = g.getFontMetrics().stringWidth(percentage);
         String caption = returned + " returned";
         Font captionFont = new Font("Segoe UI", Font.PLAIN, Math.max(10, fontSize / 3));
         g.setFont(captionFont);
@@ -80,7 +76,3 @@ final class ReportsDonutChart extends JPanel {
         g.dispose();
     }
 }
-       
-       
-            
-
