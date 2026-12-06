@@ -378,10 +378,10 @@ public class App {
         JLabel logo = new JLabel(scaledBrandIcon(100, 100));
         brand.add(logo, BorderLayout.WEST);
         JLabel title = new JLabel("UniLost");
-        title.setFont(new Font("Georgia", Font.BOLD, 24));
+        title.setFont(new Font("SansSerif", Font.BOLD, 24));
         title.setForeground(Color.WHITE);
         JLabel subtitle = new JLabel("Administrator access  ·  Marinduque State University");
-        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 12));
         subtitle.setForeground(new Color(204, 225, 235));
         JPanel brandTitle = new JPanel(new GridLayout(2, 1, 0, 3));
         brandTitle.setOpaque(false);
@@ -399,14 +399,14 @@ public class App {
         c.gridx = 0;
         c.gridy = 0;
         JLabel usernameLabel = new JLabel("Administrator username");
-        usernameLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        usernameLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
         fields.add(usernameLabel, c);
         c.gridx = 1;
         fields.add(username, c);
         c.gridx = 0;
         c.gridy = 1;
         JLabel passwordLabel = new JLabel("Password");
-        passwordLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        passwordLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
         fields.add(passwordLabel, c);
         c.gridx = 1;
         fields.add(password, c);
@@ -505,10 +505,10 @@ public class App {
         JPanel titles = new JPanel(new BorderLayout(0, 4));
         titles.setOpaque(false);
         pageTitle = new JLabel("Dashboard");
-        pageTitle.setFont(new Font("Georgia", Font.BOLD, 25));
+        pageTitle.setFont(new Font("SansSerif", Font.BOLD, 25));
         pageTitle.setForeground(INK);
         pageSubtitle = new JLabel("A clear view of your campus lost and found.");
-        pageSubtitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        pageSubtitle.setFont(new Font("SansSerif", Font.PLAIN, 13));
         pageSubtitle.setForeground(MUTED);
         titles.add(pageTitle, BorderLayout.NORTH);
         titles.add(pageSubtitle, BorderLayout.SOUTH);
@@ -581,13 +581,13 @@ public class App {
                 super.paintComponent(graphics);
             }
         };
-        avatar.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        avatar.setFont(new Font("SansSerif", Font.BOLD, 13));
         avatar.setForeground(Color.WHITE);
         avatar.setOpaque(false);
         avatar.setPreferredSize(new Dimension(30, 30));
         JLabel administrator = new JLabel("<html><b>Desk Administrator</b><br>"
             + "<span style='color:#718491'>Marinduque State University</span></html>");
-        administrator.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        administrator.setFont(new Font("SansSerif", Font.PLAIN, 10));
         administrator.setForeground(INK);
         profile.add(avatar, BorderLayout.WEST);
         profile.add(administrator, BorderLayout.CENTER);
@@ -611,7 +611,7 @@ public class App {
         JLabel brandText = new JLabel("<html><b style='font-size:18pt'>UniLost</b>"
             + "<br><span style='color:#b7d5e0;font-size:9pt'>MarSU Lost &amp; Found</span></html>");
         brandText.setForeground(Color.WHITE);
-        brandText.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        brandText.setFont(new Font("SansSerif", Font.PLAIN, 13));
         brand.add(brandText, BorderLayout.CENTER);
         top.add(brand, BorderLayout.NORTH);
         navigationPanel = new JPanel(new GridBagLayout());
@@ -645,7 +645,7 @@ public class App {
         JButton aboutUs = RoundedStyle.button("About Us");
         aboutUs.setForeground(new Color(228, 238, 245));
         aboutUs.setBackground(new Color(32, 63, 88));
-        aboutUs.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        aboutUs.setFont(new Font("SansSerif", Font.PLAIN, 12));
         aboutUs.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
         aboutUs.addActionListener(e -> showPage("About Us"));
         bottomConstraints.gridy = 0;
@@ -655,7 +655,7 @@ public class App {
         JButton clearHistory = RoundedStyle.button("Clear history...");
         clearHistory.setForeground(new Color(228, 238, 245));
         clearHistory.setBackground(new Color(32, 63, 88));
-        clearHistory.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        clearHistory.setFont(new Font("SansSerif", Font.PLAIN, 12));
         clearHistory.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
         clearHistory.addActionListener(e -> clearHistoryProtected());
         bottomConstraints.gridy++;
@@ -664,7 +664,7 @@ public class App {
         JLabel user = new JLabel("<html><b>Desk Administrator</b><br><span style='color:#b7d5e0'>"
             + "Marinduque State University</span></html>");
         user.setForeground(Color.WHITE);
-        user.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        user.setFont(new Font("SansSerif", Font.PLAIN, 12));
         bottomConstraints.gridy++;
         bottomConstraints.insets = new Insets(18, 4, 0, 0);
         bottom.add(user, bottomConstraints);
@@ -675,7 +675,7 @@ public class App {
     private void addNavigationButton(JPanel navigation, GridBagConstraints c, String glyph, String page) {
         JButton button = RoundedStyle.button(glyph + "    " + page);
         button.setHorizontalAlignment(SwingConstants.LEFT);
-        button.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        button.setFont(new Font("SansSerif", Font.PLAIN, 14));
         button.putClientProperty("navigationPage", page);
         button.getModel().addChangeListener(event -> styleNavigationButton(button, page));
         styleNavigationButton(button, page);
@@ -767,10 +767,10 @@ public class App {
         JPanel brandTitle = new JPanel(new GridLayout(2, 1, 0, 3));
         brandTitle.setOpaque(false);
         JLabel title = new JLabel("UniLost");
-        title.setFont(new Font("Georgia", Font.BOLD, 25));
+        title.setFont(new Font("SansSerif", Font.BOLD, 25));
         title.setForeground(Color.WHITE);
         JLabel subtitle = new JLabel("MarSU Lost & Found");
-        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 13));
         subtitle.setForeground(new Color(220, 235, 241));
         brandTitle.add(title);
         brandTitle.add(subtitle);
@@ -806,7 +806,7 @@ public class App {
             BorderFactory.createEmptyBorder(18, 20, 18, 20)
         ));
         JLabel heading = new JLabel("About the system");
-        heading.setFont(new Font("Georgia", Font.BOLD, 18));
+        heading.setFont(new Font("SansSerif", Font.BOLD, 18));
         heading.setForeground(INK);
         JTextArea essay = new JTextArea(
             "We at Java:RISE developed UniLost, a unified lost and found management system for Marinduque State "
@@ -832,7 +832,7 @@ public class App {
         essay.setLineWrap(true);
         essay.setWrapStyleWord(true);
         essay.setOpaque(false);
-        essay.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        essay.setFont(new Font("SansSerif", Font.PLAIN, 14));
         essay.setForeground(INK);
         essay.setFocusable(false);
         panel.add(heading, BorderLayout.NORTH);
@@ -848,7 +848,7 @@ public class App {
             BorderFactory.createEmptyBorder(18, 20, 18, 20)
         ));
         JLabel heading = new JLabel("Our team");
-        heading.setFont(new Font("Georgia", Font.BOLD, 18));
+        heading.setFont(new Font("SansSerif", Font.BOLD, 18));
         heading.setForeground(INK);
         JPanel members = new JPanel(new GridLayout(0, 2, 10, 10));
         members.setOpaque(false);
@@ -870,10 +870,10 @@ public class App {
             BorderFactory.createEmptyBorder(12, 14, 12, 14)
         ));
         JLabel nameLabel = new JLabel(name);
-        nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        nameLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
         nameLabel.setForeground(INK);
         JLabel roleLabel = new JLabel(role);
-        roleLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        roleLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
         roleLabel.setForeground(MUTED);
         card.add(nameLabel);
         card.add(roleLabel);
@@ -888,10 +888,10 @@ public class App {
         JPanel welcome = new JPanel(new BorderLayout(0, 4));
         welcome.setOpaque(false);
         JLabel greeting = new JLabel("Good day, Welcome!");
-        greeting.setFont(new Font("Georgia", Font.BOLD, 21));
+        greeting.setFont(new Font("SansSerif", Font.BOLD, 21));
         greeting.setForeground(INK);
         JLabel date = new JLabel(LocalDate.now().toString() + "   ·   Your campus items at a glance");
-        date.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        date.setFont(new Font("SansSerif", Font.PLAIN, 13));
         date.setForeground(MUTED);
         welcome.add(greeting, BorderLayout.NORTH);
         welcome.add(date, BorderLayout.SOUTH);
@@ -948,7 +948,7 @@ public class App {
         JPanel searchPage = new JPanel(new BorderLayout(0, 10));
         searchPage.setOpaque(false);
         JLabel searchHeading = new JLabel("Matching active reports");
-        searchHeading.setFont(new Font("Georgia", Font.BOLD, 18));
+        searchHeading.setFont(new Font("SansSerif", Font.BOLD, 18));
         searchHeading.setForeground(INK);
         searchPage.add(searchHeading, BorderLayout.NORTH);
         dashboardSearchCards = new JPanel(new GridBagLayout());
@@ -988,12 +988,12 @@ public class App {
             BorderFactory.createEmptyBorder(14, 16, 14, 16)
         ));
         JLabel heading = new JLabel(title);
-        heading.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        heading.setFont(new Font("SansSerif", Font.BOLD, 13));
         heading.setForeground(featured ? Color.WHITE : accent);
-        value.setFont(new Font("Georgia", Font.BOLD, 31));
+        value.setFont(new Font("SansSerif", Font.BOLD, 31));
         value.setForeground(featured ? Color.WHITE : INK);
         JLabel caption = new JLabel(note);
-        caption.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        caption.setFont(new Font("SansSerif", Font.PLAIN, 12));
         caption.setForeground(featured ? new Color(220, 245, 241) : MUTED);
         card.add(heading, BorderLayout.NORTH);
         card.add(value, BorderLayout.CENTER);
@@ -1015,7 +1015,7 @@ public class App {
         ));
         panel.setLayout(new BorderLayout(8, 4));
         JLabel title = new JLabel("Total reports");
-        title.setFont(new Font("Georgia", Font.BOLD, 15));
+        title.setFont(new Font("SansSerif", Font.BOLD, 15));
         title.setForeground(INK);
         reportsDonutChart = new ReportsDonutChart(this);
         panel.add(title, BorderLayout.NORTH);
@@ -1038,10 +1038,10 @@ public class App {
         JPanel heading = new JPanel(new BorderLayout());
         heading.setOpaque(false);
         JLabel title = new JLabel("Reported items analytics");
-        title.setFont(new Font("Georgia", Font.BOLD, 17));
+        title.setFont(new Font("SansSerif", Font.BOLD, 17));
         title.setForeground(INK);
         JLabel caption = new JLabel("Lost reports compared with returned items");
-        caption.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        caption.setFont(new Font("SansSerif", Font.PLAIN, 12));
         caption.setForeground(MUTED);
         JPanel labels = new JPanel(new BorderLayout(0, 3));
         labels.setOpaque(false);
@@ -1076,7 +1076,7 @@ public class App {
     private JLabel legendItem(String title, Color color) {
         JLabel label = new JLabel("●  " + title);
         label.setForeground(color);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        label.setFont(new Font("SansSerif", Font.BOLD, 12));
         return label;
     }
 
@@ -1086,13 +1086,13 @@ public class App {
         JPanel heading = new JPanel(new BorderLayout(0, 4));
         heading.setOpaque(false);
         JLabel label = new JLabel(title);
-        label.setFont(new Font("Georgia", Font.BOLD, 20));
+        label.setFont(new Font("SansSerif", Font.BOLD, 20));
         label.setForeground(INK);
         String noteText = "all".equals(scope)
             ? "Choose LOST or FOUND. Select a card to view its photo and full report."
             : "Select a card to view its photo and full report details.";
         JLabel note = new JLabel(noteText);
-        note.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        note.setFont(new Font("SansSerif", Font.PLAIN, 12));
         note.setForeground(MUTED);
         JPanel headingText = new JPanel(new BorderLayout(0, 4));
         headingText.setOpaque(false);
@@ -1134,7 +1134,7 @@ public class App {
 
     private JButton primaryButton(String text) {
         JButton button = RoundedStyle.button(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setFont(new Font("SansSerif", Font.BOLD, 13));
         button.setForeground(Color.WHITE);
         button.setBackground(TEAL);
         return button;
@@ -1142,14 +1142,14 @@ public class App {
 
     private JButton secondaryButton(String text) {
         JButton button = RoundedStyle.button(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setFont(new Font("SansSerif", Font.BOLD, 13));
         button.setForeground(NAVY);
         button.setBackground(new Color(231, 242, 245));
         return button;
     }
 
     private void styleInput(JComponent component) {
-        component.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        component.setFont(new Font("SansSerif", Font.PLAIN, 13));
         component.setForeground(INK);
         component.setBackground(Color.WHITE);
         component.setOpaque(false);
@@ -1376,10 +1376,10 @@ public class App {
         JPanel details = new JPanel(new BorderLayout(0, 6));
         details.setOpaque(false);
         JLabel name = new JLabel(item.itemName);
-        name.setFont(new Font("Georgia", Font.BOLD, 19));
+        name.setFont(new Font("SansSerif", Font.BOLD, 19));
         name.setForeground(highlighted ? Color.WHITE : INK);
         JTextArea description = new JTextArea(item.description);
-        description.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        description.setFont(new Font("SansSerif", Font.PLAIN, 14));
         description.setForeground(highlighted ? new Color(231, 251, 248) : MUTED);
         description.setLineWrap(true);
         description.setWrapStyleWord(true);
@@ -1390,19 +1390,19 @@ public class App {
         if (deletedStack.contains(item.id)) {
             meta.setText(item.reportType + "  ·  " + item.category + "  ·  Deleted " + item.deletedDate);
         }
-        meta.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        meta.setFont(new Font("SansSerif", Font.PLAIN, 13));
         meta.setForeground(highlighted ? Color.WHITE : MUTED);
         JLabel areaDate = new JLabel(item.location);
-        areaDate.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        areaDate.setFont(new Font("SansSerif", Font.PLAIN, 13));
         areaDate.setForeground(highlighted ? new Color(231, 251, 248) : MUTED);
         JLabel reportedAt = new JLabel(item.date);
-        reportedAt.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        reportedAt.setFont(new Font("SansSerif", Font.PLAIN, 13));
         reportedAt.setForeground(highlighted ? new Color(231, 251, 248) : MUTED);
         JLabel reporter = new JLabel("By " + item.reporterName + "  ·  ID " + item.studentId);
-        reporter.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        reporter.setFont(new Font("SansSerif", Font.BOLD, 13));
         reporter.setForeground(highlighted ? Color.WHITE : (isResolved(item.status) ? BLUE : TEAL));
         JLabel collegeContact = new JLabel(compactCollegeProgram(item) + "  ·  " + item.contact);
-        collegeContact.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        collegeContact.setFont(new Font("SansSerif", Font.PLAIN, 13));
         collegeContact.setForeground(highlighted ? new Color(231, 251, 248) : MUTED);
         details.add(name, BorderLayout.NORTH);
         JPanel information = new JPanel(new GridBagLayout());
@@ -1480,24 +1480,24 @@ public class App {
         JPanel info = new JPanel(new BorderLayout(0, 10));
         info.setOpaque(false);
         JLabel name = new JLabel(item.itemName);
-        name.setFont(new Font("Georgia", Font.BOLD, 28));
+        name.setFont(new Font("SansSerif", Font.BOLD, 28));
         name.setForeground(INK);
         JLabel badge = new JLabel(item.reportType + "   ·   " + item.status + "   ·   " + item.category);
         badge.setForeground(TEAL);
-        badge.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        badge.setFont(new Font("SansSerif", Font.BOLD, 15));
         JTextArea description = new JTextArea(item.description);
         description.setLineWrap(true);
         description.setWrapStyleWord(true);
         description.setEditable(false);
         description.setOpaque(false);
-        description.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        description.setFont(new Font("SansSerif", Font.PLAIN, 16));
         description.setForeground(INK);
         JLabel facts = new JLabel("<html><b>Area</b>  " + item.location + "<br><br><b>Date and time</b>  " + item.date
             + "<br><br><b>Reported by</b>  " + item.reporterName + "<br><br><b>Student ID</b>  "
             + item.studentId + "<br><br><b>College</b>  " + item.college
             + "<br><br><b>Program</b>  " + item.program
             + "<br><br><b>Contact</b>  " + item.contact + "</html>");
-        facts.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        facts.setFont(new Font("SansSerif", Font.PLAIN, 14));
         facts.setForeground(MUTED);
         JPanel text = new JPanel(new BorderLayout(0, 10));
         text.setOpaque(false);
@@ -1634,7 +1634,7 @@ public class App {
         confirmation.setBackground(Color.WHITE);
         JLabel instruction = new JLabel("<html>Enter the administrator password to permanently clear<br>"
             + "returned and deleted history.</html>");
-        instruction.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        instruction.setFont(new Font("SansSerif", Font.PLAIN, 12));
         confirmation.add(instruction, BorderLayout.NORTH);
         confirmation.add(password, BorderLayout.CENTER);
         int input = JOptionPane.showConfirmDialog(frame, confirmation,
@@ -1702,7 +1702,7 @@ public class App {
         styleInput(programCombo);
         styleInput(categoryCombo);
         styleInput(statusCombo);
-        descriptionArea.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        descriptionArea.setFont(new Font("SansSerif", Font.PLAIN, 12));
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
 
@@ -1743,17 +1743,18 @@ public class App {
         if (editing) actions.add(deleteButton);
         actions.add(clearButton);
         actions.add(cancelButton);
-        submitButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        deleteButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        clearButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        cancelButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        submitButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        deleteButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        clearButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+        cancelButton.setFont(new Font("SansSerif", Font.BOLD, 14));
         panel.add(actions, BorderLayout.SOUTH);
         panel.setPreferredSize(new Dimension(440, 640));
         return panel;
     }
+
     private void addField(JPanel fields, GridBagConstraints c, String label, java.awt.Component input) {
         JLabel fieldLabel = new JLabel(label);
-        fieldLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        fieldLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
         fieldLabel.setForeground(MUTED);
         c.gridx = 0;
         c.gridwidth = 1;
@@ -1768,6 +1769,7 @@ public class App {
         fields.add(input, c);
         c.gridy++;
     }
+
     private void chooseImage() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter(
@@ -1789,6 +1791,7 @@ public class App {
                 "Image error", JOptionPane.ERROR_MESSAGE);
         }
     }
+
     private void showPreview(BufferedImage image) {
         int width = 240;
         int height = 150;
@@ -1798,6 +1801,7 @@ public class App {
         imagePreview.setText("");
         imagePreview.setIcon(new ImageIcon(image.getScaledInstance(scaledWidth, scaledHeight, java.awt.Image.SCALE_SMOOTH)));
     }
+
     private void showSavedImage(String imagePath) {
         imagePreview.setIcon(null);
         imagePreview.setText("No item photo selected");
@@ -1820,6 +1824,7 @@ public class App {
             imagePreview.setText("Could not load saved photo");
         }
     }
+
     private void addReport() {
         if (!validateForm()) {
             return;
@@ -1840,6 +1845,7 @@ public class App {
             showError("Could not save the selected photo", e);
         }
     }
+
     private void updateSelected() {
         if (selectedId == null) {
             showSelectMessage();
@@ -1875,6 +1881,7 @@ public class App {
             showError("Could not save the selected photo", e);
         }
     }
+
     private boolean confirmPotentialMatches(ItemNode candidate, String ignoredId) {
         ItemStack matches = new ItemStack();
         int count = collectMatches(mainStack, candidate, ignoredId, matches, 0);
@@ -1911,6 +1918,7 @@ public class App {
             JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
         return answer == 0;
     }
+
     private JPanel createMatchCard(ItemNode item) {
         JPanel card = RoundedStyle.panel(new BorderLayout(10, 0));
         card.setBackground(Color.WHITE);
@@ -1933,11 +1941,11 @@ public class App {
         JPanel details = new JPanel(new BorderLayout(0, 3));
         details.setOpaque(false);
         JLabel name = new JLabel(item.reportType + " · " + item.itemName);
-        name.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        name.setFont(new Font("SansSerif", Font.BOLD, 14));
         name.setForeground(INK);
         JLabel meta = new JLabel("<html>" + item.category + " · " + item.location
             + "<br>" + item.date + "</html>");
-        meta.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        meta.setFont(new Font("SansSerif", Font.PLAIN, 12));
         meta.setForeground(MUTED);
         details.add(name, BorderLayout.NORTH);
         details.add(meta, BorderLayout.CENTER);
@@ -1952,6 +1960,7 @@ public class App {
         card.add(view, BorderLayout.EAST);
         return card;
     }
+
     private int collectMatches(ItemStack stack, ItemNode candidate, String ignoredId,
             ItemStack matches, int count) {
         ItemNode item;
@@ -1967,6 +1976,7 @@ public class App {
         while ((item = tempStack.pop()) != null) stack.push(item);
         return count;
     }
+
     private boolean isPotentialMatch(ItemNode candidate, ItemNode existing) {
         String candidateName = normalizeForMatch(candidate.itemName);
         String existingName = normalizeForMatch(existing.itemName);
@@ -1988,9 +1998,11 @@ public class App {
             || (sameCategory && sameLocation)
             || ((sameCategory || sameLocation) && sharedWords >= 2);
     }
+
     private static String normalizeForMatch(String text) {
         return text.toLowerCase().replaceAll("[^a-z0-9 ]", " ").trim().replaceAll("\\s+", " ");
     }
+
     private static int countSharedWords(String first, String second) {
         String[] words = first.split(" ");
         int shared = 0;
@@ -2003,18 +2015,21 @@ public class App {
         }
         return shared;
     }
+
     private static boolean containsWord(String text, String word) {
         for (String candidate : text.split(" ")) {
             if (word.equals(candidate)) return true;
         }
         return false;
     }
+
     private static boolean isCommonMatchWord(String word) {
         return "item".equals(word) || "found".equals(word) || "lost".equals(word)
             || "with".equals(word) || "this".equals(word) || "that".equals(word)
             || "from".equals(word) || "near".equals(word) || "have".equals(word)
             || "same".equals(word) || "your".equals(word) || "were".equals(word);
     }
+
     private void updateSelectedStatus() {
         if (selectedId == null) {
             showSelectMessage();
@@ -2040,6 +2055,7 @@ public class App {
         moveToCorrectStack(existing);
         refreshPage();
     }
+
     private void deleteSelected() {
         if (selectedId == null) {
             showSelectMessage();
@@ -2093,6 +2109,7 @@ public class App {
         mainStack.push(item);
         refreshPage();
     }
+
     private String stackLocation(String id) {
         if (archiveStack.contains(id)) return "ARCHIVE";
         if (deletedStack.contains(id)) return "DELETED";
@@ -2104,6 +2121,7 @@ public class App {
         if ("DELETED".equals(location)) return deletedStack;
         return mainStack;
     }
+
     private void moveToCorrectStack(ItemNode item) {
         boolean shouldArchive = isResolved(item.status);
         boolean currentlyArchived = archiveStack.contains(item.id);
@@ -2115,9 +2133,11 @@ public class App {
             (shouldArchive ? archiveStack : mainStack).push(moved);
         }
     }
+
     private static boolean isResolved(String status) {
         return "Claimed".equals(status) || "Returned".equals(status);
     }
+
     private boolean validateForm() {
         String missing = "";
         if (reporterField.getText().trim().isEmpty()) missing = "Reporter name";
@@ -2142,6 +2162,7 @@ public class App {
         }
         return true;
     }
+
     private ItemNode nodeFromForm(String id, String imagePath) {
         ItemNode item = new ItemNode(id, (String) reportTypeCombo.getSelectedItem(),
             reporterField.getText().trim(), studentIdField.getText().trim(),
@@ -2153,6 +2174,7 @@ public class App {
         item.program = PROGRAM_NOT_RECORDED.equals(program) ? "" : program;
         return item;
     }
+
     private String storePendingImage(String id, String currentPath) throws IOException {
         if (pendingImage == null) {
             return currentPath == null ? "" : currentPath;
@@ -2167,6 +2189,7 @@ public class App {
         pendingImage = null;
         return IMAGE_DIRECTORY + "/" + destination.getFileName();
     }
+
     private void clearForm() {
         selectedId = null;
         pendingImage = null;
@@ -2187,11 +2210,13 @@ public class App {
         statusCombo.setSelectedIndex(0);
         showSavedImage("");
     }
+
     private ItemNode findById(String id) {
         ItemNode item = findInStack(mainStack, id);
         if (item == null) item = findInStack(archiveStack, id);
         return item == null ? findInStack(deletedStack, id) : item;
     }
+
     private ItemNode findInStack(ItemStack stack, String id) {
         ItemNode found = null;
         ItemNode item;
@@ -2206,6 +2231,7 @@ public class App {
         }
         return found;
     }
+
     private ItemNode removeById(ItemStack stack, String id) {
         ItemNode removed = null;
         ItemNode item;
@@ -2221,25 +2247,30 @@ public class App {
         }
         return removed;
     }
+
     private void showSelectMessage() {
         JOptionPane.showMessageDialog(frame, "Select a record from the table first.",
             "No record selected", JOptionPane.INFORMATION_MESSAGE);
     }
+
     private void showError(String message, IOException e) {
         JOptionPane.showMessageDialog(frame, message + ":\n" + e.getMessage(),
             "Operation failed", JOptionPane.ERROR_MESSAGE);
     }
+
     private void closeReportDialog() {
         if (reportDialog != null) {
             reportDialog.dispose();
             reportDialog = null;
         }
     }
+
     CountStack createCountStack(int slots) {
         CountStack values = new CountStack();
         for (int i = slots - 1; i >= 0; i--) values.push(0);
         return values;
     }
+
     void saveData() throws IOException {
         Path file = Paths.get(DATA_FILE);
         try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
@@ -2293,6 +2324,7 @@ public class App {
             restoreStack(tempStack, stack);
         }
     }
+
     private void loadData() throws IOException {
         Path file = Paths.get(DATA_FILE);
         if (!Files.exists(file)) {
@@ -2344,15 +2376,18 @@ public class App {
         restoreStack(archiveBuffer, archiveStack);
         restoreStack(deletedBuffer, deletedStack);
     }
+
     private static void restoreStack(ItemStack buffer, ItemStack destination) {
         ItemNode item;
         while ((item = buffer.pop()) != null) {
             destination.push(item);
         }
     }
+
     private static String encode(String value) {
         return Base64.getEncoder().encodeToString(value.getBytes(StandardCharsets.UTF_8));
     }
+
     private static String decode(String value) {
         return new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8);
     }
@@ -2402,23 +2437,29 @@ final class RefreshingDocumentListener implements DocumentListener {
 
 final class RoundedStyle implements Border {
     private static final int PANEL_ARC = 18;
+
     private final Color color;
     private final int arc;
+
     private RoundedStyle(Color color, int arc) {
         this.color = color;
         this.arc = arc;
     }
+
     static JPanel panel() {
         return panel(new FlowLayout());
     }
+
     static JPanel panel(LayoutManager layout) {
         JPanel panel = new JPanel(layout);
         panel.setOpaque(false);
         return panel;
     }
+
     static JButton button(String text) {
         JButton button = new JButton(text) {
             private static final long serialVersionUID = 1L;
+
             @Override
             protected void paintComponent(Graphics graphics) {
                 Graphics2D g = (Graphics2D) graphics.create();
@@ -2460,9 +2501,11 @@ final class RoundedStyle implements Border {
         button.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
         return button;
     }
+
     static Border border(Color color, int arc) {
         return new RoundedStyle(color, arc);
     }
+
     @Override
     public void paintBorder(Component component, Graphics graphics, int x, int y, int width, int height) {
         Graphics2D g = (Graphics2D) graphics.create();
