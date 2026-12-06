@@ -1751,7 +1751,6 @@ public class App {
         panel.setPreferredSize(new Dimension(440, 640));
         return panel;
     }
-
     private void addField(JPanel fields, GridBagConstraints c, String label, java.awt.Component input) {
         JLabel fieldLabel = new JLabel(label);
         fieldLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -1769,7 +1768,6 @@ public class App {
         fields.add(input, c);
         c.gridy++;
     }
-
     private void chooseImage() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter(
@@ -1791,7 +1789,6 @@ public class App {
                 "Image error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
     private void showPreview(BufferedImage image) {
         int width = 240;
         int height = 150;
@@ -1801,7 +1798,6 @@ public class App {
         imagePreview.setText("");
         imagePreview.setIcon(new ImageIcon(image.getScaledInstance(scaledWidth, scaledHeight, java.awt.Image.SCALE_SMOOTH)));
     }
-
     private void showSavedImage(String imagePath) {
         imagePreview.setIcon(null);
         imagePreview.setText("No item photo selected");
@@ -1824,7 +1820,6 @@ public class App {
             imagePreview.setText("Could not load saved photo");
         }
     }
-
     private void addReport() {
         if (!validateForm()) {
             return;
@@ -1845,7 +1840,6 @@ public class App {
             showError("Could not save the selected photo", e);
         }
     }
-
     private void updateSelected() {
         if (selectedId == null) {
             showSelectMessage();
@@ -1881,7 +1875,6 @@ public class App {
             showError("Could not save the selected photo", e);
         }
     }
-
     private boolean confirmPotentialMatches(ItemNode candidate, String ignoredId) {
         ItemStack matches = new ItemStack();
         int count = collectMatches(mainStack, candidate, ignoredId, matches, 0);
@@ -1918,7 +1911,6 @@ public class App {
             JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
         return answer == 0;
     }
-
     private JPanel createMatchCard(ItemNode item) {
         JPanel card = RoundedStyle.panel(new BorderLayout(10, 0));
         card.setBackground(Color.WHITE);
@@ -1960,7 +1952,6 @@ public class App {
         card.add(view, BorderLayout.EAST);
         return card;
     }
-
     private int collectMatches(ItemStack stack, ItemNode candidate, String ignoredId,
             ItemStack matches, int count) {
         ItemNode item;
@@ -1976,7 +1967,6 @@ public class App {
         while ((item = tempStack.pop()) != null) stack.push(item);
         return count;
     }
-
     private boolean isPotentialMatch(ItemNode candidate, ItemNode existing) {
         String candidateName = normalizeForMatch(candidate.itemName);
         String existingName = normalizeForMatch(existing.itemName);
@@ -1998,11 +1988,9 @@ public class App {
             || (sameCategory && sameLocation)
             || ((sameCategory || sameLocation) && sharedWords >= 2);
     }
-
     private static String normalizeForMatch(String text) {
         return text.toLowerCase().replaceAll("[^a-z0-9 ]", " ").trim().replaceAll("\\s+", " ");
     }
-
     private static int countSharedWords(String first, String second) {
         String[] words = first.split(" ");
         int shared = 0;
@@ -2015,21 +2003,18 @@ public class App {
         }
         return shared;
     }
-
     private static boolean containsWord(String text, String word) {
         for (String candidate : text.split(" ")) {
             if (word.equals(candidate)) return true;
         }
         return false;
     }
-
     private static boolean isCommonMatchWord(String word) {
         return "item".equals(word) || "found".equals(word) || "lost".equals(word)
             || "with".equals(word) || "this".equals(word) || "that".equals(word)
             || "from".equals(word) || "near".equals(word) || "have".equals(word)
             || "same".equals(word) || "your".equals(word) || "were".equals(word);
     }
-
     private void updateSelectedStatus() {
         if (selectedId == null) {
             showSelectMessage();
@@ -2055,7 +2040,6 @@ public class App {
         moveToCorrectStack(existing);
         refreshPage();
     }
-
     private void deleteSelected() {
         if (selectedId == null) {
             showSelectMessage();
@@ -2109,7 +2093,6 @@ public class App {
         mainStack.push(item);
         refreshPage();
     }
-
     private String stackLocation(String id) {
         if (archiveStack.contains(id)) return "ARCHIVE";
         if (deletedStack.contains(id)) return "DELETED";
@@ -2121,7 +2104,6 @@ public class App {
         if ("DELETED".equals(location)) return deletedStack;
         return mainStack;
     }
-
     private void moveToCorrectStack(ItemNode item) {
         boolean shouldArchive = isResolved(item.status);
         boolean currentlyArchived = archiveStack.contains(item.id);
@@ -2133,11 +2115,9 @@ public class App {
             (shouldArchive ? archiveStack : mainStack).push(moved);
         }
     }
-
     private static boolean isResolved(String status) {
         return "Claimed".equals(status) || "Returned".equals(status);
     }
-
     private boolean validateForm() {
         String missing = "";
         if (reporterField.getText().trim().isEmpty()) missing = "Reporter name";
@@ -2162,7 +2142,6 @@ public class App {
         }
         return true;
     }
-
     private ItemNode nodeFromForm(String id, String imagePath) {
         ItemNode item = new ItemNode(id, (String) reportTypeCombo.getSelectedItem(),
             reporterField.getText().trim(), studentIdField.getText().trim(),
@@ -2174,7 +2153,6 @@ public class App {
         item.program = PROGRAM_NOT_RECORDED.equals(program) ? "" : program;
         return item;
     }
-
     private String storePendingImage(String id, String currentPath) throws IOException {
         if (pendingImage == null) {
             return currentPath == null ? "" : currentPath;
@@ -2189,7 +2167,6 @@ public class App {
         pendingImage = null;
         return IMAGE_DIRECTORY + "/" + destination.getFileName();
     }
-
     private void clearForm() {
         selectedId = null;
         pendingImage = null;
@@ -2210,13 +2187,11 @@ public class App {
         statusCombo.setSelectedIndex(0);
         showSavedImage("");
     }
-
     private ItemNode findById(String id) {
         ItemNode item = findInStack(mainStack, id);
         if (item == null) item = findInStack(archiveStack, id);
         return item == null ? findInStack(deletedStack, id) : item;
     }
-
     private ItemNode findInStack(ItemStack stack, String id) {
         ItemNode found = null;
         ItemNode item;
@@ -2231,7 +2206,6 @@ public class App {
         }
         return found;
     }
-
     private ItemNode removeById(ItemStack stack, String id) {
         ItemNode removed = null;
         ItemNode item;
@@ -2247,30 +2221,25 @@ public class App {
         }
         return removed;
     }
-
     private void showSelectMessage() {
         JOptionPane.showMessageDialog(frame, "Select a record from the table first.",
             "No record selected", JOptionPane.INFORMATION_MESSAGE);
     }
-
     private void showError(String message, IOException e) {
         JOptionPane.showMessageDialog(frame, message + ":\n" + e.getMessage(),
             "Operation failed", JOptionPane.ERROR_MESSAGE);
     }
-
     private void closeReportDialog() {
         if (reportDialog != null) {
             reportDialog.dispose();
             reportDialog = null;
         }
     }
-
     CountStack createCountStack(int slots) {
         CountStack values = new CountStack();
         for (int i = slots - 1; i >= 0; i--) values.push(0);
         return values;
     }
-
     void saveData() throws IOException {
         Path file = Paths.get(DATA_FILE);
         try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
@@ -2324,7 +2293,6 @@ public class App {
             restoreStack(tempStack, stack);
         }
     }
-
     private void loadData() throws IOException {
         Path file = Paths.get(DATA_FILE);
         if (!Files.exists(file)) {
@@ -2376,18 +2344,15 @@ public class App {
         restoreStack(archiveBuffer, archiveStack);
         restoreStack(deletedBuffer, deletedStack);
     }
-
     private static void restoreStack(ItemStack buffer, ItemStack destination) {
         ItemNode item;
         while ((item = buffer.pop()) != null) {
             destination.push(item);
         }
     }
-
     private static String encode(String value) {
         return Base64.getEncoder().encodeToString(value.getBytes(StandardCharsets.UTF_8));
     }
-
     private static String decode(String value) {
         return new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8);
     }
@@ -2437,29 +2402,23 @@ final class RefreshingDocumentListener implements DocumentListener {
 
 final class RoundedStyle implements Border {
     private static final int PANEL_ARC = 18;
-
     private final Color color;
     private final int arc;
-
     private RoundedStyle(Color color, int arc) {
         this.color = color;
         this.arc = arc;
     }
-
     static JPanel panel() {
         return panel(new FlowLayout());
     }
-
     static JPanel panel(LayoutManager layout) {
         JPanel panel = new JPanel(layout);
         panel.setOpaque(false);
         return panel;
     }
-
     static JButton button(String text) {
         JButton button = new JButton(text) {
             private static final long serialVersionUID = 1L;
-
             @Override
             protected void paintComponent(Graphics graphics) {
                 Graphics2D g = (Graphics2D) graphics.create();
@@ -2501,11 +2460,9 @@ final class RoundedStyle implements Border {
         button.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
         return button;
     }
-
     static Border border(Color color, int arc) {
         return new RoundedStyle(color, arc);
     }
-
     @Override
     public void paintBorder(Component component, Graphics graphics, int x, int y, int width, int height) {
         Graphics2D g = (Graphics2D) graphics.create();
