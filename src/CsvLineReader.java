@@ -17,18 +17,15 @@ final class CsvLineReader {
     }
 
     String nextField() throws IOException {
-        if (position > line.length()) {
-            throw new IOException("Missing field in the data file.");
-        }
+        if (position > line.length()) throw new IOException("Missing field in the data file.");
         int separator = line.indexOf(',', position);
         if (separator < 0) {
             String field = line.substring(position);
             position = line.length() + 1;
             return field;
-        } else {
-            String field = line.substring(position, separator);
-            position = separator + 1;
-            return field;
         }
+        String field = line.substring(position, separator);
+        position = separator + 1;
+        return field;
     }
 }
