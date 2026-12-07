@@ -8,6 +8,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.Arc2D;
 import javax.swing.JPanel;
+// This draws a circle that shows the returned report percentage.
 final class ReportsDonutChart extends JPanel {
     private static final long serialVersionUID = 1L;
     private final App app; 
@@ -16,6 +17,7 @@ final class ReportsDonutChart extends JPanel {
         setOpaque(false);
         setPreferredSize(new Dimension(200, 125));
     }
+    // Draws the returned percentage and caption.
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
