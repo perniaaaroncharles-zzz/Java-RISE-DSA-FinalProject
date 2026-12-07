@@ -9,7 +9,7 @@ statistics data are not stored in arrays or Java collection classes.
 
 ## Run
 
-### Java Development Kit required
+### IMPORTANT NOTICE: Java Development Kit required
 
 UniLost requires a **Java Development Kit (JDK)** to compile and run. A JRE
 alone is not sufficient. Install JDK 17 or a newer supported JDK and make sure
