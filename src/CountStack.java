@@ -1,3 +1,4 @@
+// This keeps a list of numbers for chart totals.
 final class CountStack {
     private CountNode top;
     private int size;
@@ -9,6 +10,7 @@ final class CountStack {
         size++;
     }
 
+    // Removes and returns the newest number.
 int pop() {
         if (top == null) return 0;
         int value = top.value;
@@ -17,14 +19,17 @@ int pop() {
         return value;
     }
 
+    // Checks whether no numbers remain.
  boolean isEmpty() {
         return top == null;
     }
 
+    // Reports how many numbers are stored.
  int size() {
         return size;
     }
 
+    // Finds a number at a chosen position.
 int getAt(int index) {
         CountStack temp = new CountStack();
         for (int i = 0; i < index && !isEmpty(); i++) temp.push(pop());
@@ -34,6 +39,7 @@ int getAt(int index) {
         return value;
     }
 
+    // Raises the number at a chosen position by one.
  void incrementAt(int index) {
         CountStack temp = new CountStack();
         for (int i = 0; i < index && !isEmpty(); i++) temp.push(pop());
