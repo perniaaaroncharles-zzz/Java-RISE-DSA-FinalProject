@@ -54,6 +54,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.ImageIcon;
 
+// This is the main app for managing lost and found records.
 public class App {
     private static final String DATA_FILE = "unilost_data.csv";
     private static final String IMAGE_DIRECTORY = "unilost_images";
@@ -129,6 +130,7 @@ public class App {
     private BufferedImage brandImage;
     private BufferedImage loginBannerImage;
 
+    // Sets up report choices and loads the app images.
     private App() {
         addReportTypes(reportTypeCombo, false);
         addReportTypes(reportTypeFilter, true);
@@ -160,10 +162,12 @@ public class App {
         }
     }
 
+    // Creates a current date and time label for new reports.
     private static String currentTimestamp() {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
     }
 
+    // Gives each college its list of study programs.
     private static String[] programsFor(String college) {
         if ("College of Allied Health Sciences (CAHS)".equals(college)) {
             return new String[] {
@@ -231,6 +235,7 @@ public class App {
         return new String[0];
     }
 
+    // Updates the program choices after selecting a college.
     private void populatePrograms(String preserveProgram) {
         if (programCombo == null) return;
         programCombo.removeAllItems();
@@ -273,6 +278,7 @@ public class App {
         combo.addItem("Returned");
     }
 
+    // Starts the app only after a successful login.
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             configureTheme();
@@ -290,6 +296,7 @@ public class App {
         });
     }
 
+    // Applies the app's shared colors and fonts.
     private static void configureTheme() {
         UIManager.put("Panel.background", CANVAS);
         UIManager.put("OptionPane.background", Color.WHITE);
@@ -332,6 +339,7 @@ public class App {
         UIManager.put("Separator.foreground", new Color(224, 234, 237));
     }
 
+    // Shows the login window and checks the password.
     private boolean authenticate() {
         JTextField username = new JTextField(16);
         JPasswordField password = new JPasswordField(16);
@@ -462,6 +470,7 @@ public class App {
         ));
     }
 
+    // Opens the main app window after login.
     private void start() {
         try {
             loadData();
@@ -475,6 +484,7 @@ public class App {
         frame.setVisible(true);
     }
 
+    // Creates the app window and page layout.
     private void buildWindow() {
         frame = new JFrame("UniLost | Marinduque State University");
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -495,6 +505,7 @@ public class App {
         frame.addWindowListener(new WindowCloseHandler(this));
     }
 
+    // Builds the top bar with title and controls.
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout(0, 10));
         header.setOpaque(false);
@@ -597,6 +608,7 @@ public class App {
         return header;
     }
 
+    // Builds the menu used to move between pages.
     private JPanel buildSidebar() {
         JPanel sidebar = new JPanel(new BorderLayout(0, 18));
         sidebar.setPreferredSize(new Dimension(230, 0));
@@ -880,6 +892,7 @@ public class App {
         return card;
     }
 
+    // Builds the dashboard summary and charts.
     private JPanel buildDashboardPage() {
         JPanel page = new JPanel(new BorderLayout(0, 16));
         page.setBackground(CANVAS);
@@ -1080,6 +1093,7 @@ public class App {
         return label;
     }
 
+    // Builds a page for one group of item records.
     private JPanel buildRecordsPage(String title, String scope) {
         JPanel page = new JPanel(new BorderLayout(0, 14));
         page.setBackground(CANVAS);
@@ -1241,6 +1255,7 @@ public class App {
         return count;
     }
 
+    // Finds matching items and adds them to a page.
     private void fillCards(JPanel panel, ItemStack stack, String scope, int limit) {
         if (panel == null) return;
         panel.removeAll();
@@ -1353,6 +1368,7 @@ public class App {
         return true;
     }
 
+    // Creates the visible card for one item.
     private JPanel createItemCard(ItemNode item, boolean highlighted) {
         JPanel card = RoundedStyle.panel(new BorderLayout(12, 0));
         card.setBackground(highlighted ? TEAL : Color.WHITE);
@@ -1457,6 +1473,7 @@ public class App {
         }
     }
 
+    // Opens a window with the selected item's details.
     void showItemDetails(String id) {
         ItemNode item = findById(id);
         if (item == null) return;
@@ -1564,6 +1581,7 @@ public class App {
         dialog.setVisible(true);
     }
 
+    // Opens the report form for adding or editing.
     private void openReportDialog(boolean editing) {
         if (editing && selectedId == null) {
             showSelectMessage();
@@ -1656,6 +1674,7 @@ public class App {
         JOptionPane.showMessageDialog(frame, "Returned and deleted history has been cleared.");
     }
 
+    // Builds all fields shown in the report form.
     private JPanel buildFormPanel(boolean editing) {
         JPanel panel = RoundedStyle.panel(new BorderLayout(8, 8));
         panel.setBackground(Color.WHITE);
@@ -1770,6 +1789,7 @@ public class App {
         c.gridy++;
     }
 
+    // Lets the user select an image for an item.
     private void chooseImage() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter(
@@ -1825,6 +1845,7 @@ public class App {
         }
     }
 
+    // Adds a new report after checking the form.
     private void addReport() {
         if (!validateForm()) {
             return;
@@ -1882,6 +1903,7 @@ public class App {
         }
     }
 
+    // Warns when a new report looks similar to one already saved.
     private boolean confirmPotentialMatches(ItemNode candidate, String ignoredId) {
         ItemStack matches = new ItemStack();
         int count = collectMatches(mainStack, candidate, ignoredId, matches, 0);
@@ -2056,6 +2078,7 @@ public class App {
         refreshPage();
     }
 
+    // Moves the selected item into deleted history.
     private void deleteSelected() {
         if (selectedId == null) {
             showSelectMessage();
@@ -2138,6 +2161,7 @@ public class App {
         return "Claimed".equals(status) || "Returned".equals(status);
     }
 
+    // Checks that required report fields are complete.
     private boolean validateForm() {
         String missing = "";
         if (reporterField.getText().trim().isEmpty()) missing = "Reporter name";
@@ -2271,6 +2295,7 @@ public class App {
         return values;
     }
 
+    // Saves all item lists to the data file.
     void saveData() throws IOException {
         Path file = Paths.get(DATA_FILE);
         try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
@@ -2412,35 +2437,42 @@ public class App {
 
 }
 
+// This refreshes the displayed records when a search field changes.
 final class RefreshingDocumentListener implements DocumentListener {
     private final Runnable refresh;
 
+    // Saves a refresh action for later text changes.
     RefreshingDocumentListener(Runnable refresh) {
         this.refresh = refresh;
     }
 
+    // Refreshes after text is inserted.
     @Override
     public void insertUpdate(DocumentEvent event) {
         refresh.run();
     }
 
+    // Refreshes after text is removed.
     @Override
     public void removeUpdate(DocumentEvent event) {
         refresh.run();
     }
 
+    // Refreshes after the text change style is used.
     @Override
     public void changedUpdate(DocumentEvent event) {
         refresh.run();
     }
 }
 
+// This provides common rounded panel and button styles.
 final class RoundedStyle implements Border {
     private static final int PANEL_ARC = 18;
 
     private final Color color;
     private final int arc;
 
+    // Saves the style settings for a rounded item.
     private RoundedStyle(Color color, int arc) {
         this.color = color;
         this.arc = arc;
@@ -2450,12 +2482,14 @@ final class RoundedStyle implements Border {
         return panel(new FlowLayout());
     }
 
+    // Creates a rounded panel with the given layout.
     static JPanel panel(LayoutManager layout) {
         JPanel panel = new JPanel(layout);
         panel.setOpaque(false);
         return panel;
     }
 
+    // Creates a rounded custom button.
     static JButton button(String text) {
         JButton button = new JButton(text) {
             private static final long serialVersionUID = 1L;
@@ -2502,6 +2536,7 @@ final class RoundedStyle implements Border {
         return button;
     }
 
+    // Creates a rounded border with the chosen color.
     static Border border(Color color, int arc) {
         return new RoundedStyle(color, arc);
     }
