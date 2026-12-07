@@ -1,3 +1,4 @@
+// This keeps item records together for easy adding and removing.
 final class ItemStack {
     private ItemNode top;
 
@@ -6,6 +7,7 @@ final class ItemStack {
         top = item;
     }
 
+    // Removes and returns the newest item.
     ItemNode pop() {
        if(top==null){
        return null;
@@ -17,6 +19,7 @@ final class ItemStack {
         return item;
     }
 
+    // Counts the items while keeping the list unchanged.
     int size() {
         ItemStack temp = new ItemStack();
         int count = 0;
@@ -29,6 +32,7 @@ final class ItemStack {
         return count;
     }
 
+    // Removes every item from the list.
     void clear() {
         ItemNode item;
         while ((item = pop()) != null) {
@@ -36,6 +40,7 @@ final class ItemStack {
         }
     }
 
+    // Checks whether an item ID appears in the list.
     boolean contains(String id) {
         ItemStack temp = new ItemStack();
         ItemNode found;
