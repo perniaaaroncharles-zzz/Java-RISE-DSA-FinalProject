@@ -13,6 +13,7 @@ import javax.swing.SwingConstants;
 import javax.swing.Timer;
 import javax.swing.BorderFactory;
 
+// This shows the current local time and date.
 final class DashboardClock extends JPanel {
     private static final long serialVersionUID = 1L;
     private static final DateTimeFormatter TIME_FORMAT =
@@ -47,24 +48,28 @@ final class DashboardClock extends JPanel {
         timer = new Timer(1000, event -> updateTime());
     }
 
+    // Starts the clock while the panel is visible.
     @Override
     public void addNotify() {
         super.addNotify();
         timer.start();
     }
 
+    // Stops the clock when the panel is hidden.
     @Override
     public void removeNotify() {
         timer.stop();
         super.removeNotify();
     }
 
+    // Updates the displayed time and date.
     private void updateTime() {
         LocalDateTime now = LocalDateTime.now();
         timeLabel.setText(now.format(TIME_FORMAT));
         dateLabel.setText(now.format(DATE_FORMAT));
     }
 
+    // Gives the clock panel a rounded white background.
     @Override
     protected void paintComponent(Graphics graphics) {
         Graphics2D g = (Graphics2D) graphics.create();
