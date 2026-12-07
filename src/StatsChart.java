@@ -10,6 +10,7 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JPanel;
+    // This draws the weekly or monthly report chart.
     final class StatsChart extends JPanel {
         private static final long serialVersionUID = 1L;
         private final App app;
@@ -18,6 +19,7 @@ import javax.swing.JPanel;
             setOpaque(false);
             setPreferredSize(new Dimension(540, 140));
         }
+    // Builds the chart using the selected report period.
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -83,6 +85,7 @@ import javax.swing.JPanel;
         }
         g.dispose();
     }
+    // Reads report details and adds them to the chart totals.
     private void collectChartData(ItemStack stack, LocalDate start, LocalDate today,
             boolean weekly, CountStack lost, CountStack returned) {
         ItemNode item;
