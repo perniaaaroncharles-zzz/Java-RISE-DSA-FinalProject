@@ -3,6 +3,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JOptionPane;
 
+// This saves item data and closes the app safely.
 final class WindowCloseHandler extends WindowAdapter {
     private final App app;
 
@@ -10,6 +11,7 @@ final class WindowCloseHandler extends WindowAdapter {
         this.app = app;
     }
 
+    // Saves changes before closing the app.
     @Override
     public void windowClosing(WindowEvent event) {
         try {
